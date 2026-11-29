@@ -4,6 +4,10 @@ All notable changes to Organic Discovery are documented here.
 
 ## Unreleased
 
+- Added `canonical.cross_host` (P0): the audit now says plainly when a page's canonical points at a different host, which is how a new domain ends up as "Alternate page with proper canonical tag" in Search Console. `www` and the bare domain count as the same host. Found by running the auditor on a real domain move.
+- Added `od.py audit --url` so a local HTML file can be checked against the address it is deployed at.
+- Fixed a false positive: `alt=""` on a decorative image is correct markup and is no longer reported as missing alt text. Only a missing attribute is. Evidence now shows `"alt": null` for a missing attribute.
+- Added `references/domain-move.md` with the run order for switching a main domain, and `Organization` and `WebSite` JSON-LD templates for the homepage. Three new tests bring the suite to 23.
 - Added the question-first playbook as reference modules routed from `SKILL.md`: `references/playbook.md` (end-to-end run order with dated evidence notes), `references/audit-checklist.md`, `references/question-mapping.md`, `references/page-templates.md`, `references/entity-consistency-kit.md`, `references/distribution-playbook.md` and `references/citation-checks.md`.
 - Added fill-in templates in `templates/`: a README template, an HTML page template, `FAQPage` and `SoftwareApplication` JSON-LD, a canonical entity record, and CSV logs for question maps, citation checks and distribution.
 - Added `scripts/check_front_page.py`, a standard-library check for a direct-answer opener, FAQ, evidence and limits, install, machine-changes and alternatives sections, em and en dashes, and superlatives. `validate_skill.py` runs it on the README, so CI enforces it. Five new tests bring the suite to 20.

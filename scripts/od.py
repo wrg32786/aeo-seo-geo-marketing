@@ -71,6 +71,11 @@ def build_parser() -> argparse.ArgumentParser:
         default="output",
         help="directory for audit.json, work-orders.json, and report.md",
     )
+    audit.add_argument(
+        "--url",
+        default=None,
+        help="for a local HTML file, the live URL it is deployed at, so canonical and host checks can run",
+    )
     audit.add_argument("--query", action="append", default=[], help="optional target query; repeatable")
     audit.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help="per-request timeout in seconds")
     audit.add_argument("--max-bytes", type=int, default=DEFAULT_MAX_BYTES, help="maximum bytes per fetched resource")
@@ -148,6 +153,7 @@ def run_audit(args: argparse.Namespace) -> int:
         max_bytes=args.max_bytes,
         max_redirects=args.max_redirects,
         user_agent=args.user_agent,
+        deployed_url=args.url,
     )
     audit, orders, report = audit_document(document, queries=args.query)
     output = Path(args.output).expanduser()

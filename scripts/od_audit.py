@@ -85,7 +85,7 @@ class PageParser(HTMLParser):
         elif tag == "link" and "canonical" in attrs.get("rel", "").lower().split() and attrs.get("href"): self.canonicals.append(attrs["href"].strip())
         elif re.fullmatch(r"h[1-6]", tag): self._heading = (int(tag[1]), [])
         elif tag == "a": self._anchor = {"href": attrs.get("href", "").strip(), "aria_label": attrs.get("aria-label", "").strip(), "parts": []}
-        elif tag == "img": self.images.append({"src": attrs.get("src", "").strip(), "alt": attrs.get("alt", "").strip()})
+        elif tag == "img": self.images.append({"src": attrs.get("src", "").strip(), "alt": attrs["alt"].strip() if "alt" in attrs else None})
         elif tag == "script": self._script_type = attrs.get("type", "").lower(); self._script = []; self.external_scripts += [attrs["src"].strip()] if attrs.get("src") else []
         elif tag == "article": self.has_article = True
         elif tag == "time": self.times.append(attrs.get("datetime", "").strip())
@@ -222,6 +222,13 @@ def _same_url(left: str, right: str) -> bool:
     return clean(left) == clean(right)
 
 
+def _same_host(left: str, right: str) -> bool:
+    def host(value: str) -> str:
+        name = (urllib.parse.urlsplit(value).hostname or "").lower()
+        return name[4:] if name.startswith("www.") else name
+    return host(left) == host(right)
+
+
 def audit_document(document: TargetDocument, queries: list[str] | None = None) -> tuple[dict[str, Any], list[dict[str, Any]], str]:
     parser = PageParser(); parser.feed(document.html_text); parser.close()
     visible = norm(" ".join(parser.visible)); hidden = norm(" ".join(parser.hidden)); title = norm(" ".join(parser.title))
@@ -251,10 +258,12 @@ def audit_document(document: TargetDocument, queries: list[str] | None = None) -
         _add(findings, "canonical.missing", "P2", "medium", "eligibility", "Canonical URL is missing", "No canonical link was found in initial HTML.", {}, "engineering", "low", ["add one self-referential canonical when the page has a stable public URL"], ["exactly one intended canonical is present"], ["remove the canonical if the URL strategy is not approved"])
     elif len(canonicals) > 1:
         _add(findings, "canonical.multiple", "P1", "high", "eligibility", "Multiple canonical URLs conflict", f"Found {len(canonicals)} canonical links.", {"canonicals": canonicals}, "engineering", "medium", ["emit one canonical URL from the shared template"], ["exactly one canonical remains"], ["restore the prior template while routing is reviewed"])
-    elif document.source_type == "local":
+    elif document.source_type == "local" and not document.final_url:
         path = urllib.parse.urlsplit(canonicals[0]).path.rstrip("/")
         if path and not (path.endswith("/index.html") or path.endswith("/")):
             _add(findings, "canonical.local_fixture_mismatch", "P0", "high", "eligibility", "Canonical conflicts with the audited local asset", f"The local index fixture declares {canonicals[0]}.", {"canonical": canonicals[0]}, "engineering", "medium", ["set the canonical to the deployed URL represented by this file"], ["the canonical resolves to the intended deployed page"], ["restore the previous canonical if the deployment mapping differs"])
+    elif document.final_url and not _same_host(canonicals[0], document.final_url):
+        _add(findings, "canonical.cross_host", "P0", "critical", "eligibility", "Canonical hands this page to another host", f"Fetched {document.final_url}, canonical {canonicals[0]}. Search engines will index the other host and treat this one as an alternate.", {"canonical": canonicals[0], "final_url": document.final_url}, "engineering", "medium", ["point the canonical, og:url and sitemap at the host you want indexed", "redirect the old host to the new one once the canonical is fixed"], ["the canonical host matches the host you want indexed", "URL Inspection no longer reports an alternate page with the other host as Google canonical"], ["restore the prior canonical if consolidating onto the other host is intended"])
     elif document.final_url and not _same_url(canonicals[0], document.final_url):
         _add(findings, "canonical.mismatch", "P1", "high", "eligibility", "Canonical points away from the fetched page", f"Fetched {document.final_url}, canonical {canonicals[0]}.", {"canonical": canonicals[0], "final_url": document.final_url}, "engineering", "medium", ["choose the intended canonical and align redirects, links, and sitemap"], ["final URL and canonical agree"], ["restore prior routing if consolidation is not intended"])
 
@@ -283,7 +292,8 @@ def audit_document(document: TargetDocument, queries: list[str] | None = None) -
     empty_links = [row for row in parser.links if row["href"] and not (row["text"] or row["aria_label"])]
     if empty_links:
         _add(findings, "links.empty_anchor", "P2", "medium", "eligibility", "Links lack accessible descriptive text", f"Found {len(empty_links)} non-empty links with no text or aria-label.", {"examples": empty_links[:5]}, "engineering", "low", ["add descriptive link text or an accessible name"], ["every actionable link has an accessible name"], ["restore the prior component if navigation behavior regresses"])
-    missing_alt = [row for row in parser.images if row["src"] and not row["alt"]]
+    # alt="" is the correct markup for a decorative image, so only a missing attribute counts.
+    missing_alt = [row for row in parser.images if row["src"] and row["alt"] is None]
     if missing_alt:
         _add(findings, "images.alt_missing", "P2", "medium", "eligibility", "Images are missing alternative text", f"Found {len(missing_alt)} images without alt text.", {"examples": missing_alt[:5]}, "content", "low", ["add useful alt text or an explicit empty alt for decorative images"], ["each image has an intentional alt value"], ["restore prior markup if assistive-technology testing regresses"])
 

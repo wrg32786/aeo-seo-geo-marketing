@@ -79,6 +79,38 @@ class OrganicDiscoveryAuditorTests(unittest.TestCase):
             self.assertEqual(parsed.hostname, "example.com")
             self.assertEqual(addresses[0].ip, "93.184.216.34")
 
+    def _audit_local(self, html: str, url: str | None) -> list[dict]:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            page = Path(temp_dir, "page.html")
+            page.write_text(html, encoding="utf-8")
+            document = od.load_target(str(page), deployed_url=url)
+            audit, _orders, _report = od.audit_document(document)
+        return audit["findings"]
+
+    def test_canonical_on_another_host_is_a_blocker(self) -> None:
+        html = '<html lang="en"><head><title>T</title><link rel="canonical" href="https://old.example/"></head><body><h1>T</h1></body></html>'
+        codes = {row["code"]: row["priority"] for row in self._audit_local(html, "https://new.example/")}
+        self.assertEqual(codes.get("canonical.cross_host"), "P0")
+        self.assertNotIn("canonical.mismatch", codes)
+        www = '<html lang="en"><head><title>T</title><link rel="canonical" href="https://www.new.example/about"></head><body><h1>T</h1></body></html>'
+        codes = {row["code"] for row in self._audit_local(www, "https://new.example/")}
+        self.assertNotIn("canonical.cross_host", codes)
+        self.assertIn("canonical.mismatch", codes)
+        codes = {row["code"] for row in self._audit_local(html, None)}
+        self.assertNotIn("canonical.cross_host", codes)
+
+    def test_url_flag_only_accepts_http_for_local_files(self) -> None:
+        with self.assertRaises(od.AuditError):
+            od.load_target("examples/sample-site/site/index.html", deployed_url="file:///etc/passwd")
+        with self.assertRaises(od.AuditError):
+            od.load_target("https://example.com/", deployed_url="https://example.com/")
+
+    def test_decorative_empty_alt_is_not_flagged(self) -> None:
+        html = '<html lang="en"><head><title>T</title></head><body><h1>T</h1><img src="a.webp" alt=""><img src="b.webp"></body></html>'
+        alt = [row for row in self._audit_local(html, None) if row["code"] == "images.alt_missing"]
+        self.assertEqual(len(alt), 1)
+        self.assertEqual(alt[0]["evidence"]["examples"], [{"src": "b.webp", "alt": None}])
+
     def test_jsonld_graph_and_invalid_blocks_are_handled(self) -> None:
         documents, errors = od.parse_json_ld(
             [

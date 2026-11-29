@@ -11,6 +11,7 @@ The deterministic auditor (`python scripts/od.py audit`) covers much of section 
 - [ ] The CDN or WAF does not block those crawlers (check server or CDN logs, not just robots.txt).
 - [ ] No `noindex`, `nosnippet` or restrictive `max-snippet` unless intended.
 - [ ] One canonical URL per page; duplicates point to it.
+- [ ] The canonical, `og:url` and `og:image` use the host you want indexed. URL Inspection shows that host as the Google-selected canonical. If it says "Alternate page with proper canonical tag" on another host, follow `references/domain-move.md`.
 - [ ] The main content is in the initial HTML, not only after JavaScript runs.
 - [ ] The page is in the sitemap, and the sitemap returns XML, not an HTML fallback.
 - [ ] Search Console and Bing Webmaster Tools are verified for the site, if it is a site.

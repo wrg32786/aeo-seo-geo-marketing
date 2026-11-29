@@ -198,8 +198,12 @@ def _robots_sitemaps(text: str | None) -> list[str]:
     return [line.split(":", 1)[1].strip() for line in text.splitlines() if line.lower().startswith("sitemap:") and ":" in line]
 
 
-def load_target(target: str, *, timeout: float = DEFAULT_TIMEOUT, max_bytes: int = DEFAULT_MAX_BYTES, max_redirects: int = DEFAULT_MAX_REDIRECTS, user_agent: str = DEFAULT_USER_AGENT) -> TargetDocument:
+def load_target(target: str, *, timeout: float = DEFAULT_TIMEOUT, max_bytes: int = DEFAULT_MAX_BYTES, max_redirects: int = DEFAULT_MAX_REDIRECTS, user_agent: str = DEFAULT_USER_AGENT, deployed_url: str | None = None) -> TargetDocument:
+    if deployed_url and urllib.parse.urlsplit(deployed_url).scheme not in {"http", "https"}:
+        raise AuditError("--url must be an http(s) URL")
     if urllib.parse.urlsplit(target).scheme:
+        if deployed_url:
+            raise AuditError("--url only applies to local HTML files")
         final_url, status, headers, body, redirects = fetch_remote(target, timeout=timeout, max_bytes=max_bytes, max_redirects=max_redirects, user_agent=user_agent)
         parsed = urllib.parse.urlsplit(final_url)
         origin = f"{parsed.scheme}://{parsed.netloc}"
@@ -231,7 +235,7 @@ def load_target(target: str, *, timeout: float = DEFAULT_TIMEOUT, max_bytes: int
         target,
         str(path.relative_to(Path.cwd())) if path.is_relative_to(Path.cwd()) else str(path),
         "local",
-        None,
+        deployed_url,
         path,
         200,
         {"content-type": "text/html; charset=utf-8"},

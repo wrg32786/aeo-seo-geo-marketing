@@ -196,7 +196,10 @@ python scripts/validate_skill.py
 ```bash
 python scripts/od.py audit https://example.com --output output/audit
 python scripts/od.py audit ./page.html --output output/audit
+python scripts/od.py audit ./page.html --url https://example.com/ --output output/audit
 ```
+
+Pass `--url` with a local file to tell the auditor where that file is deployed. That turns on the canonical checks, including `canonical.cross_host`, the P0 for a page whose canonical hands it to another host.
 
 The auditor writes:
 

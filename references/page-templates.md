@@ -4,7 +4,8 @@ Use this module when writing or rewriting an owner page: a README, a product pag
 
 - `templates/README-template.md` for a GitHub README;
 - `templates/page-template.html` for a web page, with JSON-LD slots;
-- `templates/jsonld/faqpage.json` and `templates/jsonld/softwareapplication.json`.
+- `templates/jsonld/faqpage.json` and `templates/jsonld/softwareapplication.json`;
+- `templates/jsonld/organization.json` and `templates/jsonld/website.json` for the brand itself, on the homepage. Use `NewsMediaOrganization` instead of `Organization` for a newsletter or publication. Only list founders and profiles that the page visibly names.
 
 The short answer: open with one sentence that answers "what is this", put install and proof near the top, add a FAQ in the words people use, and say plainly what has not been shown.
 

@@ -1,0 +1,28 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://example.com/#organization",
+  "name": "{Brand name exactly as it appears in the site header}",
+  "alternateName": "{Other spelling people search for, if any}",
+  "url": "https://example.com/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://example.com/{logo}.png"
+  },
+  "description": "{Canonical description, identical to the entity record and the GitHub About line}",
+  "founder": [
+    {
+      "@type": "Person",
+      "name": "{Founder name exactly as shown on the page}",
+      "jobTitle": "{Role exactly as shown on the page}",
+      "sameAs": [
+        "https://github.com/{handle}"
+      ]
+    }
+  ],
+  "sameAs": [
+    "https://github.com/{owner}",
+    "https://x.com/{handle}",
+    "https://www.instagram.com/{handle}/"
+  ]
+}
