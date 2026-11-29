@@ -6,7 +6,7 @@ This file is a short map of the repository for coding agents and documentation t
 
 - Repository: https://github.com/wrg32786/aeo-seo-geo-marketing
 - Skill name: `organic-discovery` (the repository is named `aeo-seo-geo-marketing`)
-- Maintainer: The AIgent, https://theaigent.xyz
+- Maintainer: The AIgent, https://theaigent.co
 - License: MIT
 - Latest tagged release: v0.5.0, 2026-08-24
 - Requires: Python 3.11 or newer and git. No third-party Python packages.

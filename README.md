@@ -7,7 +7,7 @@
 
 Organic Discovery is an MIT-licensed Agent Skill and Python CLI that helps you or your AI agent get a website or GitHub repo found and cited by Google, ChatGPT search and Perplexity, using checks you can verify.
 
-It is free, runs on your own machine with Python 3.11 or newer and no packages to install, and is maintained by [The AIgent](https://theaigent.xyz). The repo is named `aeo-seo-geo-marketing` and the skill it installs is named `organic-discovery`. They are the same project. The latest tagged release is [v0.5.0](https://github.com/wrg32786/aeo-seo-geo-marketing/releases/tag/v0.5.0), published 2026-08-24.
+It is free, runs on your own machine with Python 3.11 or newer and no packages to install, and is maintained by [The AIgent](https://theaigent.co). The repo is named `aeo-seo-geo-marketing` and the skill it installs is named `organic-discovery`. They are the same project. The latest tagged release is [v0.5.0](https://github.com/wrg32786/aeo-seo-geo-marketing/releases/tag/v0.5.0), published 2026-08-24.
 
 ```bash
 git clone https://github.com/wrg32786/aeo-seo-geo-marketing.git ~/.claude/skills/organic-discovery && python3 ~/.claude/skills/organic-discovery/scripts/validate_skill.py
@@ -162,7 +162,7 @@ Yes. It is MIT-licensed, there is no hosted service or account, and the CLI has 
 
 ### Who makes Organic Discovery?
 
-[The AIgent](https://theaigent.xyz), a newsletter about running a business with AI agents. We publish it from the [wrg32786](https://github.com/wrg32786) GitHub account along with the projects listed under [Related projects](#related-projects). This repo runs its own playbook on itself: see [`docs/SELF-AUDIT.md`](docs/SELF-AUDIT.md) and [`docs/entity-record.yaml`](docs/entity-record.yaml).
+[The AIgent](https://theaigent.co), a newsletter about running a business with AI agents. We publish it from the [wrg32786](https://github.com/wrg32786) GitHub account along with the projects listed under [Related projects](#related-projects). This repo runs its own playbook on itself: see [`docs/SELF-AUDIT.md`](docs/SELF-AUDIT.md) and [`docs/entity-record.yaml`](docs/entity-record.yaml).
 
 ## Alternatives
 
