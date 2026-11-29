@@ -1,0 +1,45 @@
+# Organic Discovery
+
+> Organic Discovery is an MIT-licensed Agent Skill and Python CLI that helps you or your AI agent get a website or GitHub repo found and cited by Google, ChatGPT search and Perplexity, using checks you can verify. SEO, AEO and GEO for Claude Code and Codex.
+
+This file is a short map of the repository for coding agents and documentation tools. It is housekeeping, not a ranking or citation lever: Google says Google Search does not use llms.txt.
+
+- Repository: https://github.com/wrg32786/aeo-seo-geo-marketing
+- Skill name: `organic-discovery` (the repository is named `aeo-seo-geo-marketing`)
+- Maintainer: The AIgent, https://theaigent.xyz
+- License: MIT
+- Latest tagged release: v0.5.0, 2026-08-24
+- Requires: Python 3.11 or newer and git. No third-party Python packages.
+- Install (Claude Code): `git clone https://github.com/wrg32786/aeo-seo-geo-marketing.git ~/.claude/skills/organic-discovery`
+- It does not produce a single "GEO score", does not guarantee rankings or citations, and does not post anywhere on its own.
+
+## Start here
+
+- [README](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/README.md): what it is, install, FAQ, evidence and limits, CLI reference
+- [SKILL.md](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/SKILL.md): the instructions an agent loads
+- [Playbook](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/references/playbook.md): the seven-step run order with dated evidence notes
+
+## Playbook modules
+
+- [Audit checklist](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/references/audit-checklist.md): crawl, index, canonical, metadata and structured-data checks, plus a baseline
+- [Question mapping](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/references/question-mapping.md): how to collect the questions people ask and pick narrow ones first
+- [Page templates](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/references/page-templates.md): direct-answer opener, FAQ, evidence and limits, install, alternatives
+- [Entity consistency kit](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/references/entity-consistency-kit.md): one description repeated on every surface
+- [Distribution playbook](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/references/distribution-playbook.md): Reddit, awesome-lists, Show HN, dev.to and Medium drafts for human review
+- [Citation checks](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/references/citation-checks.md): how to log whether AI answers show, mention and cite you
+
+## CLI
+
+- [scripts/od.py](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/scripts/od.py): `audit`, `facts validate`, `shelf map` and `wedge plan` commands
+- [scripts/check_front_page.py](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/scripts/check_front_page.py): checks a README or landing page for a direct-answer opener, FAQ, and evidence and limits
+- [Output contracts](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/references/output-contracts.md): what each command writes
+- [JSON Schemas](https://github.com/wrg32786/aeo-seo-geo-marketing/tree/main/schemas): facts, observations, shelf maps and wedge plans
+- [Examples](https://github.com/wrg32786/aeo-seo-geo-marketing/tree/main/examples): two offline fixtures with committed expected output
+
+## Optional
+
+- [Source register](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/references/source-register.md): every source, labeled by evidence class
+- [Roadmap](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/docs/ROADMAP.md): what is shipped and what is not
+- [Self-audit](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/docs/SELF-AUDIT.md): this project's audit of its own repository
+- [Changelog](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/CHANGELOG.md)
+- [CITATION.cff](https://github.com/wrg32786/aeo-seo-geo-marketing/blob/main/CITATION.cff)
