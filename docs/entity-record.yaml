@@ -59,11 +59,11 @@ surfaces:
     owner_action_required: true
   - surface: "Author profile bio"
     location: "https://github.com/wrg32786"
-    current_text: "(empty bio; name Will G; blog https://theaigent.xyz/)"
+    current_text: "(empty bio; name Will G; blog https://theaigent.co/)"
     status: "missing"
     owner_action_required: true
   - surface: "Project site page"
-    location: "https://theaigent.xyz"
+    location: "https://theaigent.co"
     current_text: "(no page for this project found)"
     status: "missing"
     owner_action_required: true

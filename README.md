@@ -7,11 +7,13 @@
 
 Organic Discovery is an MIT-licensed Agent Skill and Python CLI that helps you or your AI agent get a website or GitHub repo found and cited by Google, ChatGPT search and Perplexity, using checks you can verify.
 
+Maintained by [The AIgent](https://theaigent.co). The repo is named `aeo-seo-geo-marketing` and the skill it installs is named `organic-discovery`.
+
 ```bash
 git clone https://github.com/wrg32786/aeo-seo-geo-marketing.git ~/.claude/skills/organic-discovery && python3 ~/.claude/skills/organic-discovery/scripts/validate_skill.py
 ```
 
-[Install](#install) · [Playbook](#the-question-first-playbook) · [Evidence and limits](#evidence-and-limits) · [What it changes](#what-this-changes-on-your-machine) · [FAQ](#faq) · [Alternatives](#alternatives) · [CLI reference](#cli-reference) · [Roadmap](docs/ROADMAP.md)
+[Install](#install) · [Playbook](#the-question-first-playbook) · [Evidence and limits](#evidence-and-limits) · [What it changes](#what-this-changes-on-your-machine) · [FAQ](#faq) · [Alternatives](#alternatives) · [CLI reference](#cli-reference) · [Related projects](#related-projects) · [Roadmap](docs/ROADMAP.md)
 
 ## What it does, in plain English
 
@@ -146,12 +148,28 @@ No. It drafts posts and submissions for you to review and publish yourself, afte
 
 Yes. The CLI runs on its own with Python 3.11 or newer, and the reference files are plain Markdown you can follow by hand or load into another agent that supports Agent Skills.
 
+### Is there a Claude Code skill for SEO, AEO and GEO?
+
+Yes, several. Organic Discovery is one: clone it into `~/.claude/skills/organic-discovery` and ask your agent to use it on a page or repo. Others are listed under [Alternatives](#alternatives).
+
+### How is Organic Discovery different from claude-seo?
+
+They overlap and you can use both. [claude-seo](https://github.com/AgriciDaniel/claude-seo) is the wider toolkit: its README describes a suite of sub-skills and sub-agents for technical SEO, schema, local and e-commerce SEO, backlinks, Google APIs and reports. Organic Discovery is narrower. It is one playbook that starts from the questions people ask, plus a standard-library Python CLI that returns the same output for the same input, leaves unknown stages as `unknown`, and drafts posts without publishing them.
+
+### Is Organic Discovery free?
+
+Yes. It is MIT-licensed, there is no hosted service or account, and the CLI has no paid dependencies. Your agent's own model usage and web searches are billed by whoever provides them.
+
+### Who makes Organic Discovery?
+
+[The AIgent](https://theaigent.co), a newsletter about running a business with AI agents. The code is on the [wrg32786](https://github.com/wrg32786) GitHub account, with the [related projects](#related-projects). This repo runs its own playbook on itself: see [`docs/SELF-AUDIT.md`](docs/SELF-AUDIT.md) and [`docs/entity-record.yaml`](docs/entity-record.yaml).
+
 ## Alternatives
 
 - [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters): free first-party data on indexing, queries and clicks, including AI Overview traffic inside Search Console's Web report. Use them alongside any tool.
 - Commercial AI visibility trackers such as [Profound](https://www.tryprofound.com/), [Peec AI](https://peec.ai/) and [Otterly.AI](https://otterly.ai/): automated prompt tracking across engines at a larger scale than manual checks. Their visibility scores are their own heuristics.
 - [Screaming Frog SEO Spider](https://www.screamingfrog.co.uk/seo-spider/): a desktop crawler for whole-site technical audits, where this CLI audits one page at a time.
-- Other open-source agent skills for the same job, for example [geo-optimizer-skill](https://github.com/Auriti-Labs/geo-optimizer-skill), [claude-seo](https://github.com/AgricIDaniel/claude-seo) and the [AI SEO skill in marketingskills](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ai-seo/SKILL.md). [`references/source-register.md`](references/source-register.md) notes what each is useful for and where its approach differs.
+- Other open-source agent skills for the same job, for example [geo-optimizer-skill](https://github.com/Auriti-Labs/geo-optimizer-skill), [claude-seo](https://github.com/AgriciDaniel/claude-seo) and the [AI SEO skill in marketingskills](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ai-seo/SKILL.md). [`references/source-register.md`](references/source-register.md) notes what each is useful for and where its approach differs.
 
 ## CLI reference
 
@@ -392,6 +410,18 @@ python scripts/check_front_page.py README.md
 ```
 
 The CI workflow additionally regenerates both offline examples and compares every expected artifact on Python 3.11 and 3.13.
+
+## Related projects
+
+Other open-source projects from The AIgent. Our agents use them for engineering and also for content: the newsletter, social posts and video.
+
+| Project | What it is |
+|---|---|
+| [aigent-os](https://github.com/wrg32786/aigent-os) | A Claude Code harness with persistent memory in git, for long-running and multi-agent sessions |
+| [aigent-design-system](https://github.com/wrg32786/aigent-design-system) | A design skill for Claude Code, Cursor and Codex that picks a visual direction and checks the result in a real browser |
+| [aigent-talking-head](https://github.com/wrg32786/aigent-talking-head) | An open-source talking-head video editor that turns one phone clip into a captioned reel |
+| [operator-kit](https://github.com/wrg32786/operator-kit) | A five-agent team for Claude Code: design, build, scout, research and critic |
+| [governed-agent-organizations](https://github.com/wrg32786/governed-agent-organizations) | A paper and research corpus on persistent identity, context continuity and human authority in agent organizations |
 
 ## Project documents
 
