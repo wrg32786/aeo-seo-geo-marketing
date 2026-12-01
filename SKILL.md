@@ -73,6 +73,7 @@ Load only what the task needs:
 - Read `references/audit-checklist.md` at the start and end of a playbook run.
 - Read `references/question-mapping.md` before choosing target questions or writing a FAQ.
 - Read `references/page-templates.md` and use `templates/` before writing a README, product page, docs landing page or JSON-LD.
+- Read `references/domain-move.md` when a site changes its main domain or URL Inspection reports an alternate page with another host as canonical.
 - Read `references/entity-consistency-kit.md` before writing a project description, About line, profile text or topics.
 - Read `references/distribution-playbook.md` before drafting Reddit, awesome-list, Hacker News, dev.to or Medium submissions.
 - Read `references/citation-checks.md` before checking or reporting whether AI answers cite a project.
@@ -95,7 +96,7 @@ For "get this found and cited" work, run the playbook in `references/playbook.md
 1. **Audit** with `python scripts/od.py audit` and `references/audit-checklist.md`; record a baseline citation log.
 2. **Map questions** people actually ask (`references/question-mapping.md`). Win narrow, question-shaped queries before broad head terms. Keep branded questions separate.
 3. **Fix the owner page** (`references/page-templates.md`): each answer opens with one direct sentence; add a FAQ phrased the way people ask ChatGPT, Perplexity and Google; add an evidence and limits section; for tools add a one-line install, a "what this changes on your machine" section and a neutral alternatives section. Check Markdown front pages with `python scripts/check_front_page.py <file>`.
-4. **Structured data**: `FAQPage` and `SoftwareApplication` JSON-LD from `templates/jsonld/`, only where it matches visible text. No Google FAQ rich result is expected.
+4. **Structured data**: `Organization` and `WebSite` on the homepage, `FAQPage` and `SoftwareApplication` JSON-LD from `templates/jsonld/`, only where it matches visible text. No Google FAQ rich result is expected.
 5. **Entity consistency** (`references/entity-consistency-kit.md`): one canonical description, repeated word for word on GitHub About, the site, the profile and related repos.
 6. **Distribution** (`references/distribution-playbook.md`): Reddit by subreddit rules, awesome-lists through their own submission process, Show HN only for something people can run, dev.to and Medium with canonical URLs, GitHub topics matched to searched terms. Draft only; a human publishes.
 7. **Measure** (`references/citation-checks.md`): ask each target question on each engine several times, log every run, and pair with traffic and referrers.

@@ -1,0 +1,11 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://example.com/#website",
+  "name": "{Brand name, same string as the Organization name}",
+  "url": "https://example.com/",
+  "inLanguage": "en",
+  "publisher": {
+    "@id": "https://example.com/#organization"
+  }
+}

@@ -378,7 +378,7 @@
         "examples": [
           {
             "src": "hero.png",
-            "alt": ""
+            "alt": null
           }
         ]
       },
