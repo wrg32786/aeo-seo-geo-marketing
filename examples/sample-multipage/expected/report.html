@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Site audit: https://new.example/</title><style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--card:#f9fafb;--p0:#b91c1c;--p1:#c2410c;--p2:#a16207;--p3:#4b5563;--ok:#15803d}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f19;--fg:#e5e7eb;--muted:#9ca3af;--line:#1f2937;--card:#111827;--p0:#f87171;--p1:#fb923c;--p2:#facc15;--p3:#9ca3af;--ok:#4ade80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 64px}h1{font-size:1.6rem;margin:0 0 4px;overflow-wrap:anywhere}h2{font-size:1.2rem;margin:40px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+p.sub{color:var(--muted);margin:0 0 24px}.first{border:2px solid var(--p0);border-radius:10px;padding:18px 20px;background:var(--card)}.first h2{border:0;margin:0 0 6px;padding:0}
+.first.clean{border-color:var(--ok)}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{color:var(--muted);font-weight:600}.wrap{overflow-x:auto}.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid currentColor}
+.P0{color:var(--p0)}.P1{color:var(--p1)}.P2{color:var(--p2)}.P3{color:var(--p3)}code{font:.85em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);padding:1px 5px;border-radius:4px}
+details{border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:10px 14px;background:var(--card)}summary{cursor:pointer;font-weight:600}pre{overflow-x:auto;font-size:.8rem;margin:8px 0 0}
+.bar{height:8px;border-radius:4px;background:var(--line);min-width:90px}.bar i{display:block;height:8px;border-radius:4px;background:var(--ok)}.muted{color:var(--muted)}ul{margin:6px 0;padding-left:20px}
+</style></head><body><main>
+<h1>Site audit: https://new.example/</h1><p class="sub">5 page(s) audited, 17 distinct problem(s). Source: local.</p>
+<section class="first"><h2>Fix this first</h2><p><span class="tag P0">P0</span> <strong>JSON-LD URLs point at another host</strong></p><p>2 url or @id value(s) are not on new.example. The markup tells parsers the entity lives somewhere else.</p><ul><li>rewrite url, @id, mainEntityOfPage and breadcrumb items to the canonical host</li></ul><p class="muted">1 page(s) affected. Check <code>schema.url_host</code>.</p></section>
+<h2>Action plan</h2><p class="muted">Ordered by priority, then category weight, then pages affected. Open a row for the fix and the evidence.</p>
+<details><summary><span class="tag P0">P0</span> 1. JSON-LD URLs point at another host <span class="muted">(1 page(s), Host consolidation)</span></summary><p>2 url or @id value(s) are not on new.example. The markup tells parsers the entity lives somewhere else.</p><p><strong>Fix</strong></p><ul><li>rewrite url, @id, mainEntityOfPage and breadcrumb items to the canonical host</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/</li></ul><p class="muted">Check <code>schema.url_host</code>. Evidence from the first affected page:</p><pre>{
+  &quot;examples&quot;: [
+    {
+      &quot;type&quot;: &quot;Organization&quot;,
+      &quot;field&quot;: &quot;url&quot;,
+      &quot;value&quot;: &quot;https://old.example/&quot;
+    },
+    {
+      &quot;type&quot;: &quot;Organization&quot;,
+      &quot;field&quot;: &quot;@id&quot;,
+      &quot;value&quot;: &quot;https://old.example/#organization&quot;
+    }
+  ]
+}</pre></details>
+<details><summary><span class="tag P0">P0</span> 2. Sitemap lists URLs on another host <span class="muted">(1 page(s), Host consolidation)</span></summary><p>1 of 4 URLs are not on new.example. 1 of them on an old host. Search engines ignore sitemap entries for a host the sitemap does not belong to.</p><p><strong>Fix</strong></p><ul><li>regenerate the sitemap with the canonical host in every &lt;loc&gt;</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/sitemap.xml</li></ul><p class="muted">Check <code>sitemap.cross_host</code>. Evidence from the first affected page:</p><pre>{
+  &quot;examples&quot;: [
+    &quot;https://old.example/pricing&quot;
+  ],
+  &quot;count&quot;: 1
+}</pre></details>
+<details><summary><span class="tag P0">P0</span> 3. og:url points at another host <span class="muted">(1 page(s), Host consolidation)</span></summary><p>og:url is https://old.example/ but the page is on new.example. Shares and previews credit the other host.</p><p><strong>Fix</strong></p><ul><li>set og:url to this page&#x27;s canonical URL</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/</li></ul><p class="muted">Check <code>social.og_url_host</code>. Evidence from the first affected page:</p><pre>{
+  &quot;og_url&quot;: &quot;https://old.example/&quot;,
+  &quot;page_host&quot;: &quot;new.example&quot;
+}</pre></details>
+<details><summary><span class="tag P1">P1</span> 4. Internal URL returns an error <span class="muted">(1 page(s), Crawl and index)</span></summary><p>https://new.example/join answered HTTP 404 (linked from https://new.example/pricing).</p><p><strong>Fix</strong></p><ul><li>restore the page, redirect it, or remove the link and the sitemap entry</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/join</li></ul><p class="muted">Check <code>links.broken_internal</code>. Evidence from the first affected page:</p><pre>{
+  &quot;status&quot;: 404,
+  &quot;linked_from&quot;: &quot;https://new.example/pricing&quot;,
+  &quot;in_sitemap&quot;: false
+}</pre></details>
+<details><summary><span class="tag P1">P1</span> 5. Call-to-action links leave the site <span class="muted">(1 page(s), Host consolidation)</span></summary><p>1 of 1 call-to-action link(s) go to another host. Expected for a checkout or newsletter provider; a bug if it is your old domain.</p><p><strong>Fix</strong></p><ul><li>point each call to action at the canonical host</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/</li></ul><p class="muted">Check <code>links.cta_cross_host</code>. Evidence from the first affected page:</p><pre>{
+  &quot;examples&quot;: [
+    {
+      &quot;href&quot;: &quot;https://old.example/subscribe&quot;,
+      &quot;text&quot;: &quot;Subscribe to the letter&quot;
+    }
+  ]
+}</pre></details>
+<details><summary><span class="tag P1">P1</span> 6. Links point at an old host <span class="muted">(1 page(s), Host consolidation)</span></summary><p>1 link(s) on this page still go to a host you are moving away from.</p><p><strong>Fix</strong></p><ul><li>rewrite the links to the canonical host</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/</li></ul><p class="muted">Check <code>links.old_host</code>. Evidence from the first affected page:</p><pre>{
+  &quot;count&quot;: 1,
+  &quot;examples&quot;: [
+    {
+      &quot;href&quot;: &quot;https://old.example/subscribe&quot;,
+      &quot;text&quot;: &quot;Subscribe to the letter&quot;
+    }
+  ]
+}</pre></details>
+<details><summary><span class="tag P1">P1</span> 7. og:image is served from an old host <span class="muted">(1 page(s), Host consolidation)</span></summary><p>og:image is https://old.example/img/card.png. The preview image breaks when the old host goes away.</p><p><strong>Fix</strong></p><ul><li>host the image on the canonical host and update og:image</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/</li></ul><p class="muted">Check <code>social.og_image_host</code>. Evidence from the first affected page:</p><pre>{
+  &quot;og_image&quot;: &quot;https://old.example/img/card.png&quot;
+}</pre></details>
+<details><summary><span class="tag P1">P1</span> 8. PerplexityBot is blocked from / <span class="muted">(1 page(s), AI crawler access)</span></summary><p>PerplexityBot is how Perplexity finds pages to cite in its search answers. This is separate from model training.</p><p><strong>Fix</strong></p><ul><li>add a User-agent: PerplexityBot group with Allow: / if you want Perplexity search to cite the site</li><li>leave the training crawler rules as they are</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/robots.txt</li></ul><p class="muted">Check <code>robots.ai_search.perplexitybot</code>. Evidence from the first affected page:</p><pre>{
+  &quot;crawler&quot;: &quot;PerplexityBot&quot;,
+  &quot;operator&quot;: &quot;Perplexity&quot;,
+  &quot;matched_group&quot;: &quot;perplexitybot&quot;,
+  &quot;path&quot;: &quot;/&quot;
+}</pre></details>
+<details><summary><span class="tag P2">P2</span> 9. Fetched page is absent from the sitemap <span class="muted">(1 page(s), Crawl and index)</span></summary><p>The final URL is not listed in the sampled sitemap.</p><p><strong>Fix</strong></p><ul><li>add the intended canonical URL when sitemap inclusion is appropriate</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/pricing</li></ul><p class="muted">Check <code>sitemap.target_missing</code>. Evidence from the first affected page:</p><pre>{
+  &quot;final_url&quot;: &quot;https://new.example/pricing&quot;,
+  &quot;sitemap_source&quot;: &quot;https://new.example/sitemap.xml&quot;
+}</pre></details>
+<details><summary><span class="tag P2">P2</span> 10. Pages share the same title <span class="muted">(2 page(s), On-page)</span></summary><p>This title is also used by 1 other page(s), so search results cannot tell them apart.</p><p><strong>Fix</strong></p><ul><li>give each page its own title that says what that page answers</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/about</li><li>https://new.example/blog/first-post</li></ul><p class="muted">Check <code>metadata.title_duplicate</code>. Evidence from the first affected page:</p><pre>{
+  &quot;value&quot;: &quot;About Field Notes and how to contact us&quot;,
+  &quot;also_on&quot;: [
+    &quot;https://new.example/blog/first-post&quot;
+  ]
+}</pre></details>
+<details><summary><span class="tag P2">P2</span> 11. llms.txt links to an old host <span class="muted">(1 page(s), Host consolidation)</span></summary><p>1 link(s) point at a host you are moving away from.</p><p><strong>Fix</strong></p><ul><li>rewrite the links to the canonical host</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/llms.txt</li></ul><p class="muted">Check <code>llms.old_host_links</code>. Evidence from the first affected page:</p><pre>{
+  &quot;links&quot;: [
+    &quot;https://old.example/pricing&quot;
+  ]
+}</pre></details>
+<details><summary><span class="tag P2">P2</span> 12. Meta description is missing <span class="muted">(1 page(s), On-page)</span></summary><p>No meta description was found.</p><p><strong>Fix</strong></p><ul><li>add a truthful summary for search snippets</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/pricing</li></ul><p class="muted">Check <code>metadata.description_missing</code>. Evidence from the first affected page:</p><pre>{}</pre></details>
+<details><summary><span class="tag P2">P2</span> 13. Commercial offer omits a material price or availability fact <span class="muted">(1 page(s), Content and E-E-A-T)</span></summary><p>The page presents an offer but no visible price or explicit availability path was detected.</p><p><strong>Fix</strong></p><ul><li>show current price/availability or clearly explain how to obtain it</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/</li></ul><p class="muted">Check <code>offer.material_fact_gap</code>. Evidence from the first affected page:</p><pre>{}</pre></details>
+<details><summary><span class="tag P2">P2</span> 14. JSON-LD dates are invalid <span class="muted">(1 page(s), Structured data)</span></summary><p>dateModified 2026-02-01 is earlier than datePublished.</p><p><strong>Fix</strong></p><ul><li>use real ISO 8601 dates that match the visible page</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/blog/first-post</li></ul><p class="muted">Check <code>schema.dates</code>. Evidence from the first affected page:</p><pre>{
+  &quot;dates&quot;: [
+    {
+      &quot;field&quot;: &quot;dateModified&quot;,
+      &quot;value&quot;: &quot;2026-02-01&quot;,
+      &quot;problem&quot;: &quot;earlier than datePublished&quot;
+    }
+  ]
+}</pre></details>
+<details><summary><span class="tag P2">P2</span> 15. Images are missing alternative text <span class="muted">(1 page(s), Images)</span></summary><p>Found 1 images without alt text.</p><p><strong>Fix</strong></p><ul><li>add useful alt text or an explicit empty alt for decorative images</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/pricing</li></ul><p class="muted">Check <code>images.alt_missing</code>. Evidence from the first affected page:</p><pre>{
+  &quot;examples&quot;: [
+    {
+      &quot;src&quot;: &quot;/img/library.png&quot;,
+      &quot;alt&quot;: null
+    }
+  ]
+}</pre></details>
+<details><summary><span class="tag P3">P3</span> 16. Images have no width and height <span class="muted">(2 page(s), Images)</span></summary><p>1 of 1 images reserve no space, so the page shifts as they load (CLS).</p><p><strong>Fix</strong></p><ul><li>add width and height attributes that match the image&#x27;s aspect ratio</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/</li><li>https://new.example/pricing</li></ul><p class="muted">Check <code>images.dimensions</code>. Evidence from the first affected page:</p><pre>{
+  &quot;count&quot;: 1,
+  &quot;examples&quot;: [
+    &quot;/img/desk.jpg&quot;
+  ]
+}</pre></details>
+<details><summary><span class="tag P3">P3</span> 17. Alt text is a filename, a generic word or very long <span class="muted">(1 page(s), Images)</span></summary><p>1 image(s) have alt text that does not describe the image.</p><p><strong>Fix</strong></p><ul><li>describe what the image shows in a short phrase, or use alt=&quot;&quot; for decoration</li></ul><p><strong>Affected</strong></p><ul><li>https://new.example/pricing</li></ul><p class="muted">Check <code>images.alt_quality</code>. Evidence from the first affected page:</p><pre>{
+  &quot;examples&quot;: [
+    {
+      &quot;src&quot;: &quot;/img/template-1.png&quot;,
+      &quot;alt&quot;: &quot;image&quot;
+    }
+  ]
+}</pre></details>
+<h2>Check pass rates</h2><p class="muted">Share of named deterministic checks that passed. It is not a ranking, citation or traffic prediction. Method and weights are in <code>references/scoring.md</code>.</p><div class="wrap"><table><tr><th>Area</th><th>Weight</th><th>Passed</th><th>Failed</th><th>Review</th><th>Not measured</th><th>Pass rate</th><th></th></tr>
+<tr><td>Crawl and index</td><td>25</td><td>56</td><td>2</td><td>0</td><td>0</td><td>97% (56/58)</td><td><div class="bar"><i style="width:97%"></i></div></td></tr>
+<tr><td>Host consolidation</td><td>15</td><td>18</td><td>7</td><td>0</td><td>4</td><td>72% (18/25)</td><td><div class="bar"><i style="width:72%"></i></div></td></tr>
+<tr><td>On-page</td><td>15</td><td>47</td><td>3</td><td>0</td><td>0</td><td>94% (47/50)</td><td><div class="bar"><i style="width:94%"></i></div></td></tr>
+<tr><td>Structured data</td><td>10</td><td>21</td><td>1</td><td>3</td><td>0</td><td>95% (21/22)</td><td><div class="bar"><i style="width:95%"></i></div></td></tr>
+<tr><td>AI crawler access</td><td>10</td><td>10</td><td>1</td><td>0</td><td>0</td><td>91% (10/11)</td><td><div class="bar"><i style="width:91%"></i></div></td></tr>
+<tr><td>Content and E-E-A-T</td><td>10</td><td>19</td><td>1</td><td>1</td><td>0</td><td>95% (19/20)</td><td><div class="bar"><i style="width:95%"></i></div></td></tr>
+<tr><td>Images</td><td>5</td><td>6</td><td>4</td><td>4</td><td>0</td><td>60% (6/10)</td><td><div class="bar"><i style="width:60%"></i></div></td></tr>
+<tr><td>Transport and security headers</td><td>5</td><td>4</td><td>0</td><td>0</td><td>6</td><td>100% (4/4)</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+<tr><td>Performance</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>not measured</td><td></td></tr>
+</table></div><p>Weighted pass rate: <strong>90%</strong> over 95 of 100 weight points. Not measured, so left out: Performance. <strong>3 P0 problem(s) are open, so this percentage is not a health signal.</strong></p>
+<h2>Needs a human decision</h2><p class="muted">A person has to judge these. They are not counted as passes or failures.</p><div class="wrap"><table><tr><th>Check</th><th>What</th><th>Pages</th></tr>
+<tr><td><code>content.thin</code></td><td>Page has little visible text<br><span class="muted">25 visible words in the initial HTML. Fine for a contact page; thin for a page meant to answer a question.</span></td><td>1</td></tr>
+<tr><td><code>images.format</code></td><td>Images are JPEG, PNG or GIF with no srcset<br><span class="muted">1 image(s) could be offered as WebP or AVIF with a fallback. File weight was not measured.</span></td><td>3</td></tr>
+<tr><td><code>images.lazy_loading</code></td><td>No image uses loading=lazy<br><span class="muted">3 images after the first load eagerly. Lazy loading the ones below the fold saves bandwidth.</span></td><td>1</td></tr>
+<tr><td><code>schema.recommended_properties</code></td><td>Some recommended properties are absent<br><span class="muted">Organization: logo, sameAs. Add them only where the page shows the fact.</span></td><td>3</td></tr>
+</table></div>
+<h2>Not measured</h2><p class="muted">These stay unknown. They are not counted as passes or failures.</p><div class="wrap"><table><tr><th>Check</th><th>What</th><th>Pages</th></tr>
+<tr><td><code>hosts.http_to_https</code></td><td>The http address was not measured<br><span class="muted">Redirects cannot be observed from a local folder. Run this against the deployed site.</span></td><td>1</td></tr>
+<tr><td><code>hosts.old_host</code></td><td>The old host address was not measured<br><span class="muted">Redirects cannot be observed from a local folder. Run this against the deployed site.</span></td><td>2</td></tr>
+<tr><td><code>hosts.www_apex</code></td><td>The www or bare domain address was not measured<br><span class="muted">Redirects cannot be observed from a local folder. Run this against the deployed site.</span></td><td>1</td></tr>
+<tr><td><code>headers.csp</code></td><td>Not measured for a local file<br><span class="muted">Response headers exist only on a deployed site.</span></td><td>1</td></tr>
+<tr><td><code>headers.frame_protection</code></td><td>Not measured for a local file<br><span class="muted">Response headers exist only on a deployed site.</span></td><td>1</td></tr>
+<tr><td><code>headers.hsts</code></td><td>Not measured for a local file<br><span class="muted">Response headers exist only on a deployed site.</span></td><td>1</td></tr>
+<tr><td><code>headers.nosniff</code></td><td>Not measured for a local file<br><span class="muted">Response headers exist only on a deployed site.</span></td><td>1</td></tr>
+<tr><td><code>headers.referrer_policy</code></td><td>Not measured for a local file<br><span class="muted">Response headers exist only on a deployed site.</span></td><td>1</td></tr>
+<tr><td><code>transport.https</code></td><td>Not measured for a local file<br><span class="muted">Response headers exist only on a deployed site.</span></td><td>1</td></tr>
+</table></div>
+<h2>AI crawler policy</h2><p class="muted">From https://new.example/robots.txt (HTTP 200). Blocking a training crawler is your choice and does not affect AI search citation.</p><div class="wrap"><table><tr><th>Crawler</th><th>Operator</th><th>Used for</th><th>Allowed</th></tr>
+<tr><td>Googlebot</td><td>Google</td><td>classic search</td><td>yes</td></tr>
+<tr><td>bingbot</td><td>Microsoft</td><td>classic search</td><td>yes</td></tr>
+<tr><td>OAI-SearchBot</td><td>OpenAI</td><td>AI search and citation</td><td>yes</td></tr>
+<tr><td>Claude-SearchBot</td><td>Anthropic</td><td>AI search and citation</td><td>yes</td></tr>
+<tr><td>PerplexityBot</td><td>Perplexity</td><td>AI search and citation</td><td>no</td></tr>
+<tr><td>ChatGPT-User</td><td>OpenAI</td><td>user-requested fetch</td><td>yes</td></tr>
+<tr><td>Claude-User</td><td>Anthropic</td><td>user-requested fetch</td><td>yes</td></tr>
+<tr><td>Perplexity-User</td><td>Perplexity</td><td>user-requested fetch</td><td>yes</td></tr>
+<tr><td>GPTBot</td><td>OpenAI</td><td>model training</td><td>no</td></tr>
+<tr><td>ClaudeBot</td><td>Anthropic</td><td>model training</td><td>yes</td></tr>
+<tr><td>Google-Extended</td><td>Google</td><td>model training</td><td>yes</td></tr>
+<tr><td>Applebot-Extended</td><td>Apple</td><td>model training</td><td>yes</td></tr>
+<tr><td>CCBot</td><td>Common Crawl</td><td>model training</td><td>yes</td></tr>
+<tr><td>meta-externalagent</td><td>Meta</td><td>model training</td><td>yes</td></tr>
+<tr><td>Bytespider</td><td>ByteDance</td><td>model training</td><td>yes</td></tr>
+<tr><td>Amazonbot</td><td>Amazon</td><td>model training</td><td>yes</td></tr>
+</table></div><p>llms.txt: present, 2 link(s).</p>
+<h2>Pages audited</h2><div class="wrap"><table><tr><th>URL</th><th>Status</th><th>Title</th><th>Findings</th></tr>
+<tr><td>https://new.example/</td><td>200</td><td>Field Notes: a weekly letter about small-team operations</td><td>2</td></tr>
+<tr><td>https://new.example/about</td><td>200</td><td>About Field Notes and how to contact us</td><td>1</td></tr>
+<tr><td>https://new.example/blog/first-post</td><td>200</td><td>About Field Notes and how to contact us</td><td>1</td></tr>
+<tr><td>https://new.example/pricing</td><td>200</td><td>Field Notes membership pricing</td><td>4</td></tr>
+<tr><td>https://new.example/join</td><td>404</td><td></td><td>1</td></tr>
+</table></div><h2>Limitations</h2><ul><li>Initial HTML only. No browser rendering, so content added by JavaScript is not seen.</li><li>No index, ranking, citation or traffic observation. Those need Search Console and the citation log.</li><li>Image file weight and Core Web Vitals are not measured unless the PageSpeed step is run.</li></ul>
+<h2>Deliberately not done</h2><ul><li>No opaque readiness score. The pass rates are counts of named checks.</li><li>No claim that passing these checks leads to indexing, ranking, citation or traffic.</li><li>No content was generated, changed or published.</li><li>No failure for a missing llms.txt.</li></ul>
+</main></body></html>
