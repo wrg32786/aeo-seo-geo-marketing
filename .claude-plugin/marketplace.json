@@ -1,0 +1,25 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "theaigent",
+  "owner": {
+    "name": "The AIgent",
+    "url": "https://theaigent.co"
+  },
+  "metadata": {
+    "description": "Organic Discovery: an evidence-first SEO, AEO and GEO toolkit for Claude Code. 13 sub-skills, 6 subagents and a standard-library Python CLI."
+  },
+  "plugins": [
+    {
+      "name": "organic-discovery",
+      "source": "./",
+      "description": "Deterministic site audit, AI crawler and llms.txt checks, host consolidation after a domain move, JSON-LD validation and generation, a transparent check pass rate, Business Truth validation, AI shelf mapping and a question-first playbook. No third-party Python packages.",
+      "author": {
+        "name": "The AIgent",
+        "url": "https://theaigent.co"
+      },
+      "category": "marketing",
+      "homepage": "https://github.com/wrg32786/aeo-seo-geo-marketing",
+      "keywords": ["seo", "aeo", "geo", "ai-search", "site-audit", "schema-markup", "domain-migration"]
+    }
+  ]
+}
