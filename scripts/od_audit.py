@@ -196,7 +196,7 @@ def robots_controls(document: TargetDocument) -> list[dict[str, Any]]:
         allowed: bool | None = None
         if document.robots_text:
             parser = urllib.robotparser.RobotFileParser(); parser.parse(document.robots_text.splitlines())
-            path = urllib.parse.urlsplit(document.final_url or "/").path or "/"
+            path = _split(document.final_url or "/").path or "/"
             allowed = parser.can_fetch(crawler, path)
         controls.append({"crawler": crawler, "purpose": purpose, "allowed": allowed})
     return controls
@@ -210,9 +210,23 @@ def _add(findings: list[dict[str, Any]], *args: Any) -> None:
     findings.append(_finding(*args))
 
 
+def _split(value: str) -> urllib.parse.SplitResult:
+    try:
+        return urllib.parse.urlsplit(value)
+    except ValueError:  # a malformed URL from the page compares as empty
+        return urllib.parse.urlsplit("")
+
+
+def _join(base: str, value: str) -> str:
+    try:
+        return urllib.parse.urljoin(base, value)
+    except ValueError:  # a malformed href from the page is kept as written, never fatal
+        return value
+
+
 def _same_url(left: str, right: str) -> bool:
     def clean(value: str) -> str:
-        parsed = urllib.parse.urlsplit(value)
+        parsed = _split(value)
         port = parsed.port
         netloc = (parsed.hostname or "").lower()
         if port and port not in {80, 443}: netloc += f":{port}"
@@ -224,7 +238,7 @@ def _same_url(left: str, right: str) -> bool:
 
 def _same_host(left: str, right: str) -> bool:
     def host(value: str) -> str:
-        name = (urllib.parse.urlsplit(value).hostname or "").lower()
+        name = (_split(value).hostname or "").lower()
         return name[4:] if name.startswith("www.") else name
     return host(left) == host(right)
 
@@ -253,13 +267,13 @@ def audit_document(document: TargetDocument, queries: list[str] | None = None) -
     if "noindex" in directives:
         _add(findings, "index.noindex", "P0", "critical", "eligibility", "Indexing is explicitly disabled", "A meta or header directive contains noindex.", {"directives": directives}, "engineering", "high", ["remove noindex only if this is the canonical public asset"], ["noindex is absent from the final response and intended crawler view"], ["restore noindex if publication was not approved"])
 
-    canonicals = [urllib.parse.urljoin(document.final_url or "file:///", value) for value in parser.canonicals]
+    canonicals = [_join(document.final_url or "file:///", value) for value in parser.canonicals]
     if not canonicals:
         _add(findings, "canonical.missing", "P2", "medium", "eligibility", "Canonical URL is missing", "No canonical link was found in initial HTML.", {}, "engineering", "low", ["add one self-referential canonical when the page has a stable public URL"], ["exactly one intended canonical is present"], ["remove the canonical if the URL strategy is not approved"])
     elif len(canonicals) > 1:
         _add(findings, "canonical.multiple", "P1", "high", "eligibility", "Multiple canonical URLs conflict", f"Found {len(canonicals)} canonical links.", {"canonicals": canonicals}, "engineering", "medium", ["emit one canonical URL from the shared template"], ["exactly one canonical remains"], ["restore the prior template while routing is reviewed"])
     elif document.source_type == "local" and not document.final_url:
-        path = urllib.parse.urlsplit(canonicals[0]).path.rstrip("/")
+        path = _split(canonicals[0]).path.rstrip("/")
         if path and not (path.endswith("/index.html") or path.endswith("/")):
             _add(findings, "canonical.local_fixture_mismatch", "P0", "high", "eligibility", "Canonical conflicts with the audited local asset", f"The local index fixture declares {canonicals[0]}.", {"canonical": canonicals[0]}, "engineering", "medium", ["set the canonical to the deployed URL represented by this file"], ["the canonical resolves to the intended deployed page"], ["restore the previous canonical if the deployment mapping differs"])
     elif document.final_url and not _same_host(canonicals[0], document.final_url):
@@ -332,7 +346,7 @@ def audit_document(document: TargetDocument, queries: list[str] | None = None) -
     if len(hidden.split()) >= 40:
         _add(findings, "manipulation.substantial_hidden_text", "P1", "high", "fidelity", "Substantial hidden text may create content disparity", f"Found {len(hidden.split())} hidden words.", {"hidden_words": len(hidden.split())}, "security", "medium", ["remove hidden substantive content or make legitimate content visible"], ["hidden content is limited to functional/accessibility needs"], ["restore prior markup if an accessibility feature was misclassified"])
 
-    external_links = [row for row in parser.links if urllib.parse.urlsplit(row["href"]).scheme in {"http", "https"}]
+    external_links = [row for row in parser.links if row["href"].lower().startswith(("http://", "https://"))]
     claim_sentences = [sentence for sentence in re.split(r"(?<=[.!?])\s+", visible) if CLAIM_RE.search(sentence)]
     if claim_sentences and not SOURCE_RE.search(visible) and not external_links:
         _add(findings, "claims.provenance_gap", "P1", "high", "fidelity", "Material claims lack visible provenance", "Numeric, superlative, certification, or performance claims appear without visible sourcing.", {"examples": claim_sentences[:5]}, "content", "high", ["verify each material claim and add visible source/method/limitations or remove it"], ["every material claim has an approved source and visible qualification"], ["remove the unsupported claim if verification fails"])
@@ -410,7 +424,7 @@ def render_report(audit: dict[str, Any], orders: list[dict[str, Any]]) -> str:
 
 def _atomic(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="\n", dir=path.parent, delete=False) as handle:
         handle.write(content); name = handle.name
     os.replace(name, path)
 
