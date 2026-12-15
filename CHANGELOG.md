@@ -11,7 +11,7 @@ Fixes from the review of 0.6.0:
 - A host name with an empty or over-long label, and an unparseable link in `llms.txt`, now give an input error or an unmeasured link. Before, they gave a traceback.
 - When the start page does not answer 2xx, the site audit reports `http.error_status` and leaves the page's other checks and its security headers `unknown`. Before, it judged the body of the error page.
 - A check with nothing to judge is `unknown`, not a pass: canonical checks with no canonical link, heading, link and image checks with none on the page, and JSON-LD checks with no JSON-LD. `claims.provenance_gap` and `offer.material_fact_gap` are reported when they fail and are no longer counted as passes.
-- The multi-page example outputs were regenerated for these changes. The suite is now 136 tests.
+- The multi-page example outputs were regenerated for these changes. The suite is now 137 tests. A non-numeric port in a sitemap or canonical URL no longer crashes the URL comparison.
 
 ## 0.6.0 (2026-12-15)
 

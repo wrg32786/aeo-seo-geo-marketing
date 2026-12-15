@@ -233,7 +233,10 @@ def _same_url(left: str, right: str) -> bool:
         path = parsed.path or "/"
         if path != "/": path = path.rstrip("/")
         return urllib.parse.urlunsplit((parsed.scheme.lower(), netloc, path, parsed.query, ""))
-    return clean(left) == clean(right)
+    try:
+        return clean(left) == clean(right)
+    except ValueError:  # e.g. a non-numeric port such as https://site.test:abc/
+        return False
 
 
 def _same_host(left: str, right: str) -> bool:

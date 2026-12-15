@@ -185,7 +185,7 @@ and define measurement, stop rules, and rollback.
 
 ## Evidence and limits
 
-- **What has been shown:** the CLI is deterministic. CI runs 136 unit tests and regenerates three offline examples byte for byte on Python 3.11 and 3.13 for every push and pull request. The README you are reading passes the bundled front-page check.
+- **What has been shown:** the CLI is deterministic. CI runs 137 unit tests and regenerates three offline examples byte for byte on Python 3.11 and 3.13 for every push and pull request. The README you are reading passes the bundled front-page check.
 - **What it is not:** there is no published evidence yet that using this skill gets a site or repo cited by any AI engine. This repo has not yet measured its own citation results. The playbook treats each tactic as an experiment to measure, not a guarantee.
 - **Where the playbook comes from:** current platform documentation (Google Search Central, OpenAI's crawler docs), published studies and field reports, each labeled by evidence class in [`references/source-register.md`](references/source-register.md) and the evidence notes in [`references/playbook.md`](references/playbook.md). Studies of AI citations disagree, often because they count differently; the docs say so where it matters.
 - **Known limitations:** the crawler reads the initial HTML and does not run JavaScript, so content a browser adds later is not seen. The site crawl stops at 200 pages. Image file weight is not measured. There is no backlink, keyword or ranking data, and no live multi-engine scheduler; citation checks are run by hand or exported from another tracker. `install.ps1` and the Windows portability fixes were written on Linux and have not been run on Windows; a Windows CI job is prepared in `docs/ci-workflow-additions.patch` and not applied yet.
@@ -281,7 +281,7 @@ Version `0.6.0` ships the site toolkit described under [Site audit](#site-audit)
 4. **Wedge planning**: hard rejection of locked, unsafe, unsupported, unavailable, or fabricated opportunities.
 5. **Front-page check**: `python scripts/check_front_page.py README.md` checks a Markdown front page for a direct-answer opener, FAQ, evidence and limits, install, machine changes, alternatives, dashes and superlatives.
 
-It also ships stable JSON Schemas for normalized facts, observations, shelf maps, and wedge plans; three offline fixtures with committed expected outputs; 136 focused regression tests; Python 3.11 and 3.13 CI on Linux; and the playbook templates in [`templates/`](templates/).
+It also ships stable JSON Schemas for normalized facts, observations, shelf maps, and wedge plans; three offline fixtures with committed expected outputs; 137 focused regression tests; Python 3.11 and 3.13 CI on Linux; and the playbook templates in [`templates/`](templates/).
 
 Quick start from a clone:
 
