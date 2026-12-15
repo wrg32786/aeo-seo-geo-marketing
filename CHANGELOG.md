@@ -4,6 +4,64 @@ All notable changes to Organic Discovery are documented here.
 
 ## Unreleased
 
+## 0.6.0 (2026-12-15)
+
+The site toolkit and plugin release. It follows a row-by-row comparison with claude-seo v3.0.0, recorded in `docs/GAP-LIST.md`.
+
+Site audit:
+
+- Added `od.py site` and `od.py page`. `site` reads robots.txt and the sitemap, crawls up to 200 pages one request at a time, obeys robots.txt, stays on the start host, and writes `site-audit.json`, `report.md` and a self-contained `report.html`. It also accepts a local build folder with `--base-url`.
+- Added an action plan that groups failures by check and puts the single biggest fix first: priority, then area weight, then pages affected.
+- Added check pass rates per area. Each rate is passed over passed plus failed, with numerator and denominator. `review` and `unknown` checks are counted and shown but never enter a rate, and a category with nothing measured is left out. The reports print "not a health signal" when a P0 is open. `opaque_score` stays `null`. The method and weights are in `references/scoring.md`.
+- Added `od.py hosts`: the http form, the www or bare-domain form and any `--old-host` must reach the canonical URL through permanent redirects that keep the path. An old host that still answers 200 is P0.
+- Added checks for `og:url`, `og:image`, call-to-action links, JSON-LD `url` and `@id`, sitemap entries and `llms.txt` links that point at another host.
+- Added `od.py robots`: policy for 16 crawlers by role (search, AI search, user-triggered fetch, training) with RFC 9309 matching. A blocked AI search crawler fails. A blocked training crawler never does.
+- Added `od.py sitemap`: reachability, well-formed XML, size limits, absolute locations, cross-host and http URLs, duplicates, lastmod format, and, in a crawl, listed URLs that redirect, error or are noindex.
+- Added `od.py llms validate` and `od.py llms generate`. A missing `llms.txt` is never a failure. Generation uses each page's own title and description.
+- Added `od.py schema validate` (context, required properties for 18 types, dates, leftover placeholders, FAQ questions visible, URLs on the wrong host) and `od.py schema generate`, which refuses to write a field you did not supply.
+- Added 10 JSON-LD templates: Article, BlogPosting, BreadcrumbList, Person, Course, Product, a newsletter Organization, Event, LocalBusiness and VideoObject. There are now 14.
+- Added `od.py headers` (HTTPS, HSTS, nosniff, frame protection, CSP, Referrer-Policy), a mixed-content check, image markup checks (dimensions, alt quality, lazy loading, formats), a snippet-control check, and duplicate title and description checks across pages.
+- Added `od.py psi` and `site --psi`: Core Web Vitals field data from the free PageSpeed Insights API with an optional key. Missing field data stays `unknown` and lab numbers never become a check.
+- Added `od.py doctor`.
+
+Packaging:
+
+- Added a Claude Code plugin manifest and marketplace file. `claude plugin validate .` passes.
+- Added 13 sub-skills under `skills/` (`od` is the `/od` command hub) and 6 subagent definitions under `agents/`. The root `SKILL.md` routes to the sub-skills, so the one-line git clone install still works.
+- Added `install.sh` and `install.ps1`. They clone or update one folder, run the doctor, install no packages and refuse to touch a folder that is not this skill.
+- Added `docs/ARCHITECTURE.md`, `docs/COMMANDS.md`, `docs/INSTALLATION.md`, `docs/TROUBLESHOOTING.md`, `docs/GAP-LIST.md` and `CONTRIBUTORS.md`.
+
+Security:
+
+- Added `scripts/od_urlsafety.py`, adapted from claude-seo's `url_safety.py` (MIT). Every fetch now also refuses internal hostnames such as `localhost` and cloud metadata names, IPv4-mapped IPv6, NAT64, 6to4, Teredo and carrier-grade NAT addresses, obfuscated IPv4 forms such as `2130706433` and `0x7f.0.0.1`, and URLs with whitespace, a backslash or percent-encoding in the authority. The fetcher already connected to the address it had validated, which is what stops DNS rebinding; that is unchanged.
+- The HTML report escapes every value that came from a fetched page and loads nothing external. Sitemap XML with a DOCTYPE or ENTITY declaration is refused. The local-folder source cannot read outside its root. The PageSpeed key is stripped from error messages.
+
+Validation and CI:
+
+- Added `scripts/validate_layout.py`, called by `validate_skill.py`. It checks the plugin manifests, sub-skill and subagent frontmatter, templates, the 400-line limit for new files, and that no script imports a module outside the standard library.
+- Added `examples/sample-multipage/`, a five-page fixture of a half-finished domain move, compared byte for byte in CI.
+- Added 105 tests in 14 new files. The suite is now 128 tests. None of them uses the network; one file runs the real fetcher against a server on 127.0.0.1.
+- Prepared a Windows CI job, an installer step and the site example `cmp` as `docs/ci-workflow-additions.patch`. They are not in the workflow yet. The site example is still regenerated and compared in CI, because `validate_skill.py` does it.
+
+Fixed after an independent review of this release, each with a regression test:
+
+- The crawl no longer follows an internal link that redirects to another site, no longer audits a redirecting alias and its target as two pages, applies robots.txt rules to the query string, and compares sitemap URLs in normalized form.
+- A sitemap or an `llms.txt` link that could not be fetched is `unknown`, not a failure. A gzip sitemap is `unknown` (it is not decompressed). A catch-all HTML page at `/llms.txt` during a crawl counts as no file.
+- `schema generate` treats every template value as an example, including literals such as a price of 0 or `InStock`. A field is written only if you passed it with `--set`.
+- `schema.url_host` checks breadcrumb items and top-level entities, and no longer flags an author or publisher whose own URL is elsewhere.
+- Malformed URLs in a page, sitemap, redirect or `llms.txt` (for example `http://[oops`) no longer end the run with a traceback. This also fixes `od.py audit`.
+- A robots.txt `Crawl-delay` line no longer splits a user-agent group. The sitemap DOCTYPE refusal scans the whole file. `report.md` neutralizes page text that would start a heading or a link.
+- `od.py audit C:\path\page.html` works: a Windows drive letter is no longer read as a URL scheme. Console output is forced to UTF-8 so a redirected Windows pipe cannot crash on page text.
+- `install.sh` no longer exits 1 after a successful install, resolves a relative `--dir`, and leaves a Codex link alone unless it points at this skill. `install.ps1` clones beside the target so the move never crosses drives.
+
+Behavior changes to existing commands:
+
+- Output files are now written with LF line endings on every platform, and paths recorded inside outputs use forward slashes. On Linux and macOS the bytes are unchanged and no committed expected file changed. On Windows this makes the committed fixtures match. `.gitattributes` keeps text files LF.
+- The default User-Agent is now `OrganicDiscovery/0.6.0`.
+- The roadmap phases after v0.5 moved up by one: the GitHub-backed operator is now v0.7.
+
+Earlier in this cycle:
+
 - Added `canonical.cross_host` (P0): the audit now says plainly when a page's canonical points at a different host, which is how a new domain ends up as "Alternate page with proper canonical tag" in Search Console. `www` and the bare domain count as the same host. Found by running the auditor on a real domain move.
 - Added `od.py audit --url` so a local HTML file can be checked against the address it is deployed at.
 - Fixed a false positive: `alt=""` on a decorative image is correct markup and is no longer reported as missing alt text. Only a missing attribute is. Evidence now shows `"alt": null` for a missing attribute.

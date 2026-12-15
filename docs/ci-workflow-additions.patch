@@ -1,0 +1,63 @@
+diff --git a/.github/workflows/validate.yml b/.github/workflows/validate.yml
+index 5df2ab5..2bd8309 100644
+--- a/.github/workflows/validate.yml
++++ b/.github/workflows/validate.yml
+@@ -62,3 +62,58 @@ jobs:
+           cmp /tmp/organic-discovery-shelf/shelf-map.json examples/sample-shelf/expected/shelf-map.json
+           cmp /tmp/organic-discovery-shelf/shelf-report.md examples/sample-shelf/expected/shelf-report.md
+           cmp /tmp/organic-discovery-shelf/wedge-plan.json examples/sample-shelf/expected/wedge-plan.json
++
++      - name: Run multi-page site example
++        run: |
++          rm -rf /tmp/organic-discovery-site
++          python scripts/od.py site examples/sample-multipage/site \
++            --base-url https://new.example/ --old-host old.example \
++            --output /tmp/organic-discovery-site
++          cmp /tmp/organic-discovery-site/site-audit.json examples/sample-multipage/expected/site-audit.json
++          cmp /tmp/organic-discovery-site/report.md examples/sample-multipage/expected/report.md
++          cmp /tmp/organic-discovery-site/report.html examples/sample-multipage/expected/report.html
++
++      - name: Check the install with the doctor
++        run: python scripts/od.py doctor
++
++      - name: Run the installer against this checkout
++        run: |
++          export HOME="$(mktemp -d)"
++          OD_REPO_URL="$GITHUB_WORKSPACE" OD_REF="" bash install.sh
++          test -f "$HOME/.claude/skills/organic-discovery/SKILL.md"
++          bash "$HOME/.claude/skills/organic-discovery/install.sh" --uninstall
++          test ! -e "$HOME/.claude/skills/organic-discovery"
++
++  windows:
++    name: Windows, Python 3.13
++    runs-on: windows-latest
++
++    steps:
++      - name: Check out repository
++        uses: actions/checkout@v4
++        with:
++          fetch-depth: 0
++
++      - name: Set up Python
++        uses: actions/setup-python@v5
++        with:
++          python-version: "3.13"
++
++      - name: Validate package and committed examples
++        run: python scripts/validate_skill.py
++
++      - name: Run focused unit tests
++        run: python -m unittest discover -s tests -v
++
++      - name: Check the install with the doctor
++        run: python scripts/od.py doctor
++
++      - name: Run the PowerShell installer against this checkout
++        shell: pwsh
++        run: |
++          $env:OD_REPO_URL = $env:GITHUB_WORKSPACE
++          $target = Join-Path $env:RUNNER_TEMP 'organic-discovery'
++          ./install.ps1 -Dir $target -Ref ''
++          if (-not (Test-Path (Join-Path $target 'SKILL.md'))) { throw 'install.ps1 did not install the skill' }
++          ./install.ps1 -Dir $target -Uninstall
++          if (Test-Path $target) { throw 'install.ps1 -Uninstall left the folder behind' }

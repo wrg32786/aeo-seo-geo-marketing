@@ -25,7 +25,7 @@ OD_AUDIT = ROOT / "scripts" / "od_audit.py"
 AUDIT_EXPECTED = ROOT / "examples" / "sample-site" / "expected"
 SHELF_EXPECTED = ROOT / "examples" / "sample-shelf" / "expected"
 
-PROJECT_VERSION = "0.5.0"
+PROJECT_VERSION = "0.6.0"
 AUDIT_ARTIFACT_VERSION = "0.4.0"
 FACT_SCHEMA_VERSION = "organic-discovery/facts/1.0"
 OBSERVATION_SCHEMA_VERSION = "organic-discovery/observations/1.0"
@@ -131,6 +131,8 @@ REQUIRED_SKILL_TERMS = {
     "python scripts/od.py facts validate",
     "python scripts/od.py shelf map",
     "python scripts/od.py wedge plan",
+    "python scripts/od.py site",
+    "skills/od/skill.md",
 }
 
 REQUIRED_README_TERMS = {
@@ -147,18 +149,22 @@ REQUIRED_README_TERMS = {
     "normalized-observations.jsonl",
     "shelf-map.json",
     "wedge-plan.json",
+    "python scripts/od.py site",
+    "/plugin install organic-discovery",
+    "install.ps1",
     "does **not yet ship**",
 }
 
 REQUIRED_ROADMAP_TERMS = {
-    "current state — v0.5.0",
+    "current state: v0.6.0",
     "v0.4 — deterministic audit foundation",
     "v0.5 — business truth and ai shelf mapper",
     "status: shipped",
-    "v0.6 — github-backed owned-site operator",
-    "v0.7 — content portfolio and earned-source queue",
-    "v0.8 — measurement adapters and experiment ledger",
-    "v0.9 — cms adapters and bounded autonomy",
+    "v0.6: site audit toolkit and plugin install",
+    "v0.7: github-backed owned-site operator",
+    "v0.8: content portfolio and earned-source queue",
+    "v0.9: measurement adapters and experiment ledger",
+    "v0.10: cms adapters and bounded autonomy",
     "v1.0 — continuous organic growth operator",
 }
 
@@ -767,6 +773,9 @@ def main() -> int:
     validate_shelf_fixture(errors)
     validate_front_page(errors)
     run_smoke_checks(errors)
+    import validate_layout  # plugin, sub-skills, agents, templates, site example
+
+    validate_layout.validate(errors, PROJECT_VERSION)
 
     for warning in warnings:
         print(f"WARNING: {warning}")

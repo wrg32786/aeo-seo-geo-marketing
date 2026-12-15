@@ -2,7 +2,7 @@
 
 [![Validate skill](https://github.com/wrg32786/aeo-seo-geo-marketing/actions/workflows/validate.yml/badge.svg)](https://github.com/wrg32786/aeo-seo-geo-marketing/actions/workflows/validate.yml)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-open%20standard-111827)](https://agentskills.io/)
-[![Version](https://img.shields.io/badge/version-0.5.0-2563eb)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.6.0-2563eb)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-16a34a)](LICENSE)
 
 Organic Discovery is an MIT-licensed Agent Skill and Python CLI that helps you or your AI agent get a website or GitHub repo found and cited by Google, ChatGPT search and Perplexity, using checks you can verify.
@@ -13,11 +13,11 @@ Maintained by [The AIgent](https://theaigent.co). The repo is named `aeo-seo-geo
 git clone https://github.com/wrg32786/aeo-seo-geo-marketing.git ~/.claude/skills/organic-discovery && python3 ~/.claude/skills/organic-discovery/scripts/validate_skill.py
 ```
 
-[Install](#install) · [Playbook](#the-question-first-playbook) · [Evidence and limits](#evidence-and-limits) · [What it changes](#what-this-changes-on-your-machine) · [FAQ](#faq) · [Alternatives](#alternatives) · [CLI reference](#cli-reference) · [Related projects](#related-projects) · [Roadmap](docs/ROADMAP.md)
+[Install](#install) · [Site audit](#site-audit) · [Playbook](#the-question-first-playbook) · [Evidence and limits](#evidence-and-limits) · [What it changes](#what-this-changes-on-your-machine) · [FAQ](#faq) · [Alternatives](#alternatives) · [CLI reference](#cli-reference) · [Related projects](#related-projects) · [Roadmap](docs/ROADMAP.md)
 
 ## What it does, in plain English
 
-It covers conventional search engine optimization (**SEO**), answer engine optimization (**AEO**) and generative engine optimization (**GEO**). You point it at a page, a README or a project. The bundled CLI audits the page for crawl, index, canonical, metadata and structured-data problems and writes plain work orders. The skill then walks your agent through a question-first playbook: find the questions people actually ask, rewrite the owner page so each answer opens with a direct sentence, add a FAQ and an honest evidence and limits section, keep one description consistent everywhere, get mentioned where answer engines already look, and check whether AI answers cite you. It never gives you a single made-up "GEO score", and it never posts anywhere on its own.
+It covers conventional search engine optimization (**SEO**), answer engine optimization (**AEO**) and generative engine optimization (**GEO**). You point it at a page, a README or a project. The bundled CLI audits one page or crawls a whole site for crawl, index, canonical, host, sitemap, robots, structured-data, image and header problems, and writes a report that puts the single biggest fix first. The skill then walks your agent through a question-first playbook: find the questions people actually ask, rewrite the owner page so each answer opens with a direct sentence, add a FAQ and an honest evidence and limits section, keep one description consistent everywhere, get mentioned where answer engines already look, and check whether AI answers cite you. It never gives you a single made-up "GEO score": the site report counts named checks and shows the evidence for each. It never posts anywhere on its own.
 
 It follows the chain from facts to results:
 
@@ -28,15 +28,48 @@ business truth → access → understanding → retrieval → citation
 
 ## Install
 
-Requires Python 3.11 or newer and git. No Python packages to install.
+Requires Python 3.11 or newer and git. No Python packages to install and no browser to download. Full details and options are in [`docs/INSTALLATION.md`](docs/INSTALLATION.md).
 
-### Claude Code
+### Claude Code plugin
+
+Inside Claude Code:
+
+```text
+/plugin marketplace add wrg32786/aeo-seo-geo-marketing
+/plugin install organic-discovery@theaigent
+```
+
+On Claude Code 2.1.275 or later, one line does both:
+
+```text
+/plugin install organic-discovery --marketplace wrg32786/aeo-seo-geo-marketing
+```
+
+Then run `/od doctor`, and `/od audit https://your-site.example` to start.
+
+### Installer script
+
+macOS and Linux:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/wrg32786/aeo-seo-geo-marketing/main/install.sh | bash
+```
+
+Windows PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/wrg32786/aeo-seo-geo-marketing/main/install.ps1 | iex
+```
+
+Both clone the repo into `~/.claude/skills/organic-discovery` and run `od.py doctor`. They install nothing else. `install.sh --uninstall` and `install.ps1 -Uninstall` remove it.
+
+### Git clone
 
 ```bash
 git clone https://github.com/wrg32786/aeo-seo-geo-marketing.git ~/.claude/skills/organic-discovery && python3 ~/.claude/skills/organic-discovery/scripts/validate_skill.py
 ```
 
-The last line of output should start with `OK: organic-discovery validated`. A project-only install can go in `.claude/skills/organic-discovery/` inside the project instead.
+The last line of output should start with `OK: organic-discovery validated`. A project-only install can go in `.claude/skills/organic-discovery/` inside the project instead. On Windows, clone into `"$HOME\.claude\skills\organic-discovery"` and use `python`.
 
 ### ChatGPT and Codex
 
@@ -58,6 +91,63 @@ ln -s "$PWD" ~/.agents/skills/organic-discovery
 
 A repository-local install can use `.agents/skills/organic-discovery/`.
 
+## Site audit
+
+New in 0.6.0. One command crawls a site and writes a Markdown report, a self-contained HTML report and the full JSON.
+
+```bash
+python scripts/od.py site https://your-site.example --old-host your-old-domain.example --output output/site
+```
+
+In Claude Code: `/od audit https://your-site.example`.
+
+The report opens with the one thing to fix first, then the rest in order. This is the top of the report for the bundled example, a site that changed domain and left pieces behind:
+
+```text
+## Fix this first
+
+**JSON-LD URLs point at another host** (P0, Host consolidation, check `schema.url_host`)
+
+| # | Priority | Area | Problem | Pages | Check |
+| 1 | P0 | Host consolidation | JSON-LD URLs point at another host | 1 | `schema.url_host` |
+| 2 | P0 | Host consolidation | Sitemap lists URLs on another host | 1 | `sitemap.cross_host` |
+| 3 | P0 | Host consolidation | og:url points at another host | 1 | `social.og_url_host` |
+| 4 | P1 | Crawl and index | Internal URL returns an error | 1 | `links.broken_internal` |
+```
+
+What it checks:
+
+| Area | Checks |
+|---|---|
+| Crawl and index | status, noindex, canonical, JavaScript-only content, robots rules for search crawlers, sitemap validity and coverage, broken internal URLs |
+| Host consolidation | http to https, www against the bare domain, an old host that still answers 200 instead of a 301, and canonical, `og:url`, `og:image`, call-to-action links, JSON-LD, sitemap and `llms.txt` URLs left on another host |
+| On-page | title, description, duplicates across pages, headings, language, viewport, Open Graph tags |
+| Structured data | JSON-LD parses, required properties, dates, leftover template text, values and FAQ questions visible on the page |
+| AI crawler access | OAI-SearchBot, Claude-SearchBot, PerplexityBot and user-triggered fetchers, snippet controls, `llms.txt` if one exists. Blocking a training crawler such as GPTBot or ClaudeBot is reported and never counted against you |
+| Content and E-E-A-T | hidden instructions, hidden text, unsourced claims, offer facts, author and date on articles, trust page links |
+| Images | alt present and descriptive, width and height, lazy loading, formats |
+| Transport and security headers | HTTPS, HSTS, nosniff, frame protection, CSP, Referrer-Policy, mixed content |
+| Performance | LCP, INP and CLS field data from the free PageSpeed Insights API, only when you pass `--psi` |
+
+Each area also gets a check pass rate, shown with its counts, for example "On-page 94% (47 of 50)". It is a count of named checks, not a prediction, and the report says so when a P0 is open. The method and the weights are in [`references/scoring.md`](references/scoring.md).
+
+Single-purpose commands, each usable on its own:
+
+```bash
+python scripts/od.py page https://your-site.example/pricing --output output/page
+python scripts/od.py hosts https://your-site.example/ --old-host your-old-domain.example
+python scripts/od.py robots https://your-site.example
+python scripts/od.py sitemap https://your-site.example/sitemap.xml
+python scripts/od.py headers https://your-site.example/
+python scripts/od.py schema validate https://your-site.example/ --home
+python scripts/od.py schema generate organization --site https://your-site.example --set name="Your name" --drop-unfilled
+python scripts/od.py llms validate https://your-site.example
+python scripts/od.py psi https://your-site.example/
+python scripts/od.py doctor
+```
+
+Every command and option is in [`docs/COMMANDS.md`](docs/COMMANDS.md). Common problems are in [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md).
+
 ## The question-first playbook
 
 The playbook is the end-to-end run order an agent follows. Start with [`references/playbook.md`](references/playbook.md).
@@ -67,7 +157,7 @@ The playbook is the end-to-end run order an agent follows. Start with [`referenc
 | 1. Audit | Run the CLI audit and work the checklist, then record a baseline | [Audit checklist](references/audit-checklist.md) |
 | 2. Map questions | Collect real phrasings from search, Reddit, issues and the engines; pick narrow ones first | [Question mapping](references/question-mapping.md) |
 | 3. Fix the owner page | Direct-answer opener, FAQ, evidence and limits, install, alternatives | [Page templates](references/page-templates.md), [`templates/`](templates/) |
-| 4. Structured data | `FAQPage` and `SoftwareApplication` JSON-LD, only where it matches visible text | [`templates/jsonld/`](templates/jsonld/) |
+| 4. Structured data | JSON-LD from 14 templates (`Organization`, `Person`, `Article`, `Product`, `FAQPage` and more), only where it matches visible text | [`templates/jsonld/`](templates/jsonld/) |
 | 5. Entity consistency | One description, repeated word for word on every surface | [Entity kit](references/entity-consistency-kit.md) |
 | 6. Distribution | Reddit by subreddit rules, awesome-lists by their own process, Show HN, dev.to and Medium with canonical URLs, GitHub topics | [Distribution playbook](references/distribution-playbook.md) |
 | 7. Measure | Ask each target question on each engine, log every run, pair with traffic and referrers | [Citation checks](references/citation-checks.md) |
@@ -95,24 +185,26 @@ and define measurement, stop rules, and rollback.
 
 ## Evidence and limits
 
-- **What has been shown:** the CLI is deterministic. CI runs 20 unit tests and regenerates two offline examples byte for byte on Python 3.11 and 3.13 for every push and pull request. The README you are reading passes the bundled front-page check.
+- **What has been shown:** the CLI is deterministic. CI runs 128 unit tests and regenerates three offline examples byte for byte on Python 3.11 and 3.13 for every push and pull request. The README you are reading passes the bundled front-page check.
 - **What it is not:** there is no published evidence yet that using this skill gets a site or repo cited by any AI engine. This repo has not yet measured its own citation results. The playbook treats each tactic as an experiment to measure, not a guarantee.
 - **Where the playbook comes from:** current platform documentation (Google Search Central, OpenAI's crawler docs), published studies and field reports, each labeled by evidence class in [`references/source-register.md`](references/source-register.md) and the evidence notes in [`references/playbook.md`](references/playbook.md). Studies of AI citations disagree, often because they count differently; the docs say so where it matters.
-- **Known limitations:** the audit checks one page at a time. There is no live multi-engine scheduler; citation checks are run by hand or exported from another tracker.
-- **Release status:** the latest tagged release is v0.5.0. The playbook modules and the front-page check were added after that tag and are listed under Unreleased in the [changelog](CHANGELOG.md).
+- **Known limitations:** the crawler reads the initial HTML and does not run JavaScript, so content a browser adds later is not seen. The site crawl stops at 200 pages. Image file weight is not measured. There is no backlink, keyword or ranking data, and no live multi-engine scheduler; citation checks are run by hand or exported from another tracker. `install.ps1` and the Windows portability fixes were written on Linux and have not been run on Windows; a Windows CI job is prepared in `docs/ci-workflow-additions.patch` and not applied yet.
+- **Where the site checks come from:** several are adapted from [claude-seo](https://github.com/AgriciDaniel/claude-seo) (MIT). [`docs/GAP-LIST.md`](docs/GAP-LIST.md) compares the two projects row by row, including what this one still does not do.
+- **Release status:** this is v0.6.0. Changes are listed in the [changelog](CHANGELOG.md).
 
-The repository does **not yet ship** a live multi-model scheduler, Search Console or analytics connector, CMS publisher, dashboard, database, hosted SaaS, or automatic Reddit/community poster. Those remain explicit later phases in [`docs/ROADMAP.md`](docs/ROADMAP.md).
+The repository does **not yet ship** browser rendering, backlink or keyword data, a live multi-model scheduler, Search Console or analytics connector, CMS publisher, dashboard, database, hosted SaaS, or automatic Reddit/community poster. Those remain explicit later phases in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## What this changes on your machine
 
 | Where | What it does | How to undo |
 |---|---|---|
 | `~/.claude/skills/organic-discovery/` (or the folder you choose) | The git clone. Your agent reads `SKILL.md` and the reference files from here. | Delete the folder |
-| `~/.agents/skills/organic-discovery` (Codex manual install) | A symlink to your clone | `rm ~/.agents/skills/organic-discovery` |
+| Claude Code's plugin folder (plugin install) | A copy of this repo, managed by Claude Code | `claude plugin uninstall organic-discovery` |
+| `~/.agents/skills/organic-discovery` (Codex manual install, or `install.sh --codex`) | A symlink to your clone | `rm ~/.agents/skills/organic-discovery` |
 | `.validation-output/` inside the clone | `validate_skill.py` writes test output here and deletes it before it exits | Nothing to undo |
 | The `--output` path you pass | `od.py` writes JSON and Markdown reports only there | Delete the output folder |
 
-**Network and data.** Install uses git to clone from GitHub. `validate_skill.py`, `check_front_page.py` and the `facts`, `shelf` and `wedge` commands make no network calls. `od.py audit <url>` fetches that URL, its `/robots.txt` and one sitemap, with timeouts, size limits and a block on private network addresses. Nothing is sent anywhere else, and there is no telemetry. Your agent's own web searches and its model provider are outside this tool.
+**Network and data.** Install uses git to clone from GitHub. `validate_skill.py`, `check_front_page.py` and the `facts`, `shelf` and `wedge` commands make no network calls. `od.py audit <url>` fetches that URL, its `/robots.txt` and one sitemap. `od.py site <url>` fetches up to the page limit on that one host, plus its robots.txt, sitemaps, `llms.txt` and the http, www and old-host forms of the start URL, one request at a time. Every fetch has a timeout, a size limit and a block on private network addresses. `od.py psi` and `--psi` send the page URL to Google's PageSpeed Insights API, and only when you ask. Nothing is sent anywhere else, and there is no telemetry. Your agent's own web searches and its model provider are outside this tool.
 
 ## FAQ
 
@@ -154,7 +246,15 @@ Yes, several. Organic Discovery is one: clone it into `~/.claude/skills/organic-
 
 ### How is Organic Discovery different from claude-seo?
 
-They overlap and you can use both. [claude-seo](https://github.com/AgriciDaniel/claude-seo) is the wider toolkit: its README describes a suite of sub-skills and sub-agents for technical SEO, schema, local and e-commerce SEO, backlinks, Google APIs and reports. Organic Discovery is narrower. It is one playbook that starts from the questions people ask, plus a standard-library Python CLI that returns the same output for the same input, leaves unknown stages as `unknown`, and drafts posts without publishing them.
+They overlap and you can use both. [claude-seo](https://github.com/AgriciDaniel/claude-seo) is the wider toolkit: 30 sub-skills and 20 sub-agents covering local and e-commerce SEO, backlinks, Google APIs, a headless browser and paid data extensions, with a 0 to 100 health score. Organic Discovery is narrower: 13 sub-skills, a site audit with no packages to install, check pass rates you can trace to named checks in place of a score, a fact registry, and a playbook that starts from the questions people ask. [`docs/GAP-LIST.md`](docs/GAP-LIST.md) lists every difference, including what is missing here.
+
+### Does it give my site an SEO score?
+
+No. The site report shows a pass rate per area, which is the share of named checks that passed, with the counts next to it. Checks that could not be measured are left out, not counted as zero. The report leads with the action plan because one blocking problem matters more than the percentage. [`references/scoring.md`](references/scoring.md) explains the arithmetic and the weights.
+
+### How do I check that my old domain redirects properly after a move?
+
+Run `python scripts/od.py hosts https://new-domain.example/ --old-host old-domain.example`. It fetches the old host, the www form and the http form and reports any that answer 200, use a temporary redirect, drop the path or take several hops. Then run `od.py site` with the same `--old-host` to find canonical tags, `og:url`, links, JSON-LD and sitemap entries still naming the old domain. [`references/domain-move.md`](references/domain-move.md) has the full run order.
 
 ### Is Organic Discovery free?
 
@@ -168,12 +268,12 @@ Yes. It is MIT-licensed, there is no hosted service or account, and the CLI has 
 
 - [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters): free first-party data on indexing, queries and clicks, including AI Overview traffic inside Search Console's Web report. Use them alongside any tool.
 - Commercial AI visibility trackers such as [Profound](https://www.tryprofound.com/), [Peec AI](https://peec.ai/) and [Otterly.AI](https://otterly.ai/): automated prompt tracking across engines at a larger scale than manual checks. Their visibility scores are their own heuristics.
-- [Screaming Frog SEO Spider](https://www.screamingfrog.co.uk/seo-spider/): a desktop crawler for whole-site technical audits, where this CLI audits one page at a time.
+- [Screaming Frog SEO Spider](https://www.screamingfrog.co.uk/seo-spider/): a desktop crawler for whole-site technical audits. It renders JavaScript and handles far larger sites than the 200-page crawl here.
 - Other open-source agent skills for the same job, for example [geo-optimizer-skill](https://github.com/Auriti-Labs/geo-optimizer-skill), [claude-seo](https://github.com/AgriciDaniel/claude-seo) and the [AI SEO skill in marketingskills](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ai-seo/SKILL.md). [`references/source-register.md`](references/source-register.md) notes what each is useful for and where its approach differs.
 
 ## CLI reference
 
-Version `0.5.0` ships four commands and a front-page check:
+Version `0.6.0` ships the site toolkit described under [Site audit](#site-audit), four core commands and a front-page check. The full reference is [`docs/COMMANDS.md`](docs/COMMANDS.md).
 
 1. **Webpage audit**: bounded technical and content inspection for a URL or local HTML file.
 2. **Business Truth validation**: deterministic claim, provenance, existence, availability, and publication gates.
@@ -181,7 +281,7 @@ Version `0.5.0` ships four commands and a front-page check:
 4. **Wedge planning**: hard rejection of locked, unsafe, unsupported, unavailable, or fabricated opportunities.
 5. **Front-page check**: `python scripts/check_front_page.py README.md` checks a Markdown front page for a direct-answer opener, FAQ, evidence and limits, install, machine changes, alternatives, dashes and superlatives.
 
-It also ships stable JSON Schemas for normalized facts, observations, shelf maps, and wedge plans; two offline fixtures with committed expected outputs; 20 focused regression tests; Python 3.11 and 3.13 CI; and the playbook templates in [`templates/`](templates/).
+It also ships stable JSON Schemas for normalized facts, observations, shelf maps, and wedge plans; three offline fixtures with committed expected outputs; 128 focused regression tests; Python 3.11 and 3.13 CI on Linux; and the playbook templates in [`templates/`](templates/).
 
 Quick start from a clone:
 
@@ -365,42 +465,47 @@ Public third-party posting remains human-approved by default. The skill never au
 
 ```text
 .
-├── SKILL.md
-├── README.md
-├── references/      playbook, checklist, question mapping, templates guide,
-│                    entity kit, distribution, citation checks, doctrine
-├── templates/       README and page templates, JSON-LD, entity record, CSV logs
-├── schemas/
-│   ├── fact-record.schema.json
-│   ├── observation.schema.json
-│   ├── shelf-map.schema.json
-│   └── wedge-plan.schema.json
+├── SKILL.md           root skill: doctrine, router, capability boundary
+├── skills/            13 sub-skills (od is the /od command hub)
+├── agents/            6 Claude Code subagents, plus openai.yaml
+├── .claude-plugin/    plugin.json and marketplace.json
+├── install.sh
+├── install.ps1
+├── references/        playbook, scoring, checklist, question mapping, entity kit,
+│                      distribution, citation checks, doctrine
+├── templates/         README and page templates, 14 JSON-LD templates, CSV logs
+├── schemas/           facts, observations, shelf maps, wedge plans
 ├── examples/
-│   ├── sample-site/
-│   └── sample-shelf/
+│   ├── sample-site/        one page, stage audit
+│   ├── sample-multipage/   five pages, site audit
+│   └── sample-shelf/       facts, shelf map, wedge plan
 ├── scripts/
-│   ├── od.py
-│   ├── od_audit.py
-│   ├── od_fetch.py
-│   ├── od_truth.py
-│   ├── od_shelf.py
+│   ├── od.py               the CLI
+│   ├── od_audit.py, od_fetch.py, od_urlsafety.py
+│   ├── od_crawl.py, od_checks.py, od_source.py
+│   ├── od_robots.py, od_sitemap.py, od_hosts.py, od_headers.py
+│   ├── od_page_checks.py, od_schema.py, od_llms.py, od_psi.py
+│   ├── od_report.py, od_report_html.py, od_doctor.py, od_site_cli.py
+│   ├── od_truth.py, od_shelf.py
 │   ├── check_front_page.py
-│   └── validate_skill.py
+│   └── validate_skill.py, validate_layout.py
 ├── tests/
 ├── docs/
-├── agents/
 └── evals/
 ```
+
+How the pieces fit is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Roadmap
 
 ```text
 v0.4 deterministic auditor: shipped
 v0.5 Business Truth + AI Shelf Mapper: shipped
-→ v0.6 GitHub-backed implementation operator
-→ v0.7 content + earned-source queue
-→ v0.8 measurement adapters
-→ v0.9 CMS + bounded autonomy
+v0.6 site audit toolkit + plugin install: shipped
+→ v0.7 GitHub-backed implementation operator
+→ v0.8 content + earned-source queue
+→ v0.9 measurement adapters
+→ v0.10 CMS + bounded autonomy
 → v1.0 continuous loop
 ```
 
@@ -412,7 +517,7 @@ python -m unittest discover -s tests -v
 python scripts/check_front_page.py README.md
 ```
 
-The CI workflow additionally regenerates both offline examples and compares every expected artifact on Python 3.11 and 3.13.
+The CI workflow runs the validator (which regenerates all three offline examples and compares every expected artifact) and the tests on Python 3.11 and 3.13. The extra CI steps (site example `cmp`, doctor, installer run, Windows job) are not in the workflow yet. They are in `docs/ci-workflow-additions.patch`; apply with `git apply docs/ci-workflow-additions.patch`.
 
 ## Related projects
 
@@ -429,6 +534,12 @@ Other open-source projects from The AIgent. Our agents use them for engineering 
 ## Project documents
 
 - Playbook: [`references/playbook.md`](references/playbook.md)
+- Installation: [`docs/INSTALLATION.md`](docs/INSTALLATION.md)
+- Commands: [`docs/COMMANDS.md`](docs/COMMANDS.md)
+- Architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- Troubleshooting: [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md)
+- Scoring method: [`references/scoring.md`](references/scoring.md)
+- Gap list against claude-seo: [`docs/GAP-LIST.md`](docs/GAP-LIST.md)
 - Product vision: [`docs/PRODUCT-VISION.md`](docs/PRODUCT-VISION.md)
 - Roadmap: [`docs/ROADMAP.md`](docs/ROADMAP.md)
 - Definition of done: [`docs/DEFINITION-OF-DONE.md`](docs/DEFINITION-OF-DONE.md)
@@ -438,4 +549,8 @@ Other open-source projects from The AIgent. Our agents use them for engineering 
 - Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - Security: [`SECURITY.md`](SECURITY.md)
 - Citation: [`CITATION.cff`](CITATION.cff)
+
+## Credits
+
+Several site checks, the URL safety rules and the plugin layout are adapted from [claude-seo](https://github.com/AgriciDaniel/claude-seo) by AgriciDaniel, used under the MIT License. Each adapted file names it in its header, and [`CONTRIBUTORS.md`](CONTRIBUTORS.md) lists what was taken from where.
 - License: [`LICENSE`](LICENSE)

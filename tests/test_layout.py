@@ -60,15 +60,17 @@ class LayoutTests(unittest.TestCase):
             self.assertIn("AgriciDaniel/claude-seo", (ROOT / name).read_text(encoding="utf-8"))
         self.assertIn("claude-seo", (ROOT / "README.md").read_text(encoding="utf-8").split("## Credits")[1])
 
-    def test_ci_keeps_the_original_steps_and_adds_the_new_ones(self) -> None:
+    def test_ci_keeps_the_original_steps_and_the_proposed_additions_apply(self) -> None:
         workflow = (ROOT / ".github" / "workflows" / "validate.yml").read_text(encoding="utf-8")
         for needle in (
             "cmp /tmp/organic-discovery-example/audit.json examples/sample-site/expected/audit.json",
             "cmp /tmp/organic-discovery-shelf/wedge-plan.json examples/sample-shelf/expected/wedge-plan.json",
-            "cmp /tmp/organic-discovery-site/site-audit.json examples/sample-multipage/expected/site-audit.json",
-            "runs-on: windows-latest", "bash install.sh", "./install.ps1",
         ):
             self.assertIn(needle, workflow)
+        # The site example, doctor, installer and Windows steps wait in a patch the owner applies.
+        patch = (ROOT / "docs" / "ci-workflow-additions.patch").read_text(encoding="utf-8")
+        for needle in ("cmp /tmp/organic-discovery-site/site-audit.json", "runs-on: windows-latest", "bash install.sh", "./install.ps1"):
+            self.assertIn(needle, patch)
 
 
 if __name__ == "__main__":
