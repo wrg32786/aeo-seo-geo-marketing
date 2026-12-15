@@ -58,7 +58,7 @@ def _public_ip(value: str) -> bool:
 def resolve_public_host(hostname: str, port: int) -> list[ResolvedAddress]:
     try:
         rows = socket.getaddrinfo(hostname, port, type=socket.SOCK_STREAM)
-    except socket.gaierror as exc:
+    except (socket.gaierror, UnicodeError) as exc:  # UnicodeError: an empty or over-long host label
         raise AuditError(f"DNS resolution failed for {hostname}: {exc}") from exc
     addresses: list[ResolvedAddress] = []
     seen: set[tuple[int, str]] = set()

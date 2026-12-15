@@ -121,15 +121,15 @@ details{border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:10px
 }</pre></details>
 <h2>Check pass rates</h2><p class="muted">Share of named deterministic checks that passed. It is not a ranking, citation or traffic prediction. Method and weights are in <code>references/scoring.md</code>.</p><div class="wrap"><table><tr><th>Area</th><th>Weight</th><th>Passed</th><th>Failed</th><th>Review</th><th>Not measured</th><th>Pass rate</th><th></th></tr>
 <tr><td>Crawl and index</td><td>25</td><td>56</td><td>2</td><td>0</td><td>0</td><td>97% (56/58)</td><td><div class="bar"><i style="width:97%"></i></div></td></tr>
-<tr><td>Host consolidation</td><td>15</td><td>18</td><td>7</td><td>0</td><td>4</td><td>72% (18/25)</td><td><div class="bar"><i style="width:72%"></i></div></td></tr>
+<tr><td>Host consolidation</td><td>15</td><td>18</td><td>7</td><td>0</td><td>24</td><td>72% (18/25)</td><td><div class="bar"><i style="width:72%"></i></div></td></tr>
 <tr><td>On-page</td><td>15</td><td>47</td><td>3</td><td>0</td><td>0</td><td>94% (47/50)</td><td><div class="bar"><i style="width:94%"></i></div></td></tr>
 <tr><td>Structured data</td><td>10</td><td>21</td><td>1</td><td>3</td><td>0</td><td>95% (21/22)</td><td><div class="bar"><i style="width:95%"></i></div></td></tr>
 <tr><td>AI crawler access</td><td>10</td><td>10</td><td>1</td><td>0</td><td>0</td><td>91% (10/11)</td><td><div class="bar"><i style="width:91%"></i></div></td></tr>
-<tr><td>Content and E-E-A-T</td><td>10</td><td>19</td><td>1</td><td>1</td><td>0</td><td>95% (19/20)</td><td><div class="bar"><i style="width:95%"></i></div></td></tr>
-<tr><td>Images</td><td>5</td><td>6</td><td>4</td><td>4</td><td>0</td><td>60% (6/10)</td><td><div class="bar"><i style="width:60%"></i></div></td></tr>
+<tr><td>Content and E-E-A-T</td><td>10</td><td>12</td><td>1</td><td>1</td><td>0</td><td>92% (12/13)</td><td><div class="bar"><i style="width:92%"></i></div></td></tr>
+<tr><td>Images</td><td>5</td><td>5</td><td>4</td><td>4</td><td>1</td><td>56% (5/9)</td><td><div class="bar"><i style="width:56%"></i></div></td></tr>
 <tr><td>Transport and security headers</td><td>5</td><td>4</td><td>0</td><td>0</td><td>6</td><td>100% (4/4)</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Performance</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>not measured</td><td></td></tr>
-</table></div><p>Weighted pass rate: <strong>90%</strong> over 95 of 100 weight points. Not measured, so left out: Performance. <strong>3 P0 problem(s) are open, so this percentage is not a health signal.</strong></p>
+</table></div><p>Weighted pass rate: <strong>89%</strong> over 95 of 100 weight points. Not measured, so left out: Performance. <strong>3 P0 problem(s) are open, so this percentage is not a health signal.</strong></p>
 <h2>Needs a human decision</h2><p class="muted">A person has to judge these. They are not counted as passes or failures.</p><div class="wrap"><table><tr><th>Check</th><th>What</th><th>Pages</th></tr>
 <tr><td><code>content.thin</code></td><td>Page has little visible text<br><span class="muted">25 visible words in the initial HTML. Fine for a contact page; thin for a page meant to answer a question.</span></td><td>1</td></tr>
 <tr><td><code>images.format</code></td><td>Images are JPEG, PNG or GIF with no srcset<br><span class="muted">1 image(s) could be offered as WebP or AVIF with a fallback. File weight was not measured.</span></td><td>3</td></tr>
@@ -137,9 +137,10 @@ details{border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:10px
 <tr><td><code>schema.recommended_properties</code></td><td>Some recommended properties are absent<br><span class="muted">Organization: logo, sameAs. Add them only where the page shows the fact.</span></td><td>3</td></tr>
 </table></div>
 <h2>Not measured</h2><p class="muted">These stay unknown. They are not counted as passes or failures.</p><div class="wrap"><table><tr><th>Check</th><th>What</th><th>Pages</th></tr>
-<tr><td><code>hosts.http_to_https</code></td><td>The http address was not measured<br><span class="muted">Redirects cannot be observed from a local folder. Run this against the deployed site.</span></td><td>1</td></tr>
-<tr><td><code>hosts.old_host</code></td><td>The old host address was not measured<br><span class="muted">Redirects cannot be observed from a local folder. Run this against the deployed site.</span></td><td>2</td></tr>
-<tr><td><code>hosts.www_apex</code></td><td>The www or bare domain address was not measured<br><span class="muted">Redirects cannot be observed from a local folder. Run this against the deployed site.</span></td><td>1</td></tr>
+<tr><td><code>hosts.http_to_https</code></td><td>The http address was not measured<br><span class="muted">Redirects cannot be observed from a local folder. Run this against the deployed site.</span></td><td>4</td></tr>
+<tr><td><code>hosts.old_host</code></td><td>The old host address was not measured<br><span class="muted">Redirects cannot be observed from a local folder. Run this against the deployed site.</span></td><td>16</td></tr>
+<tr><td><code>hosts.www_apex</code></td><td>The www or bare domain address was not measured<br><span class="muted">Redirects cannot be observed from a local folder. Run this against the deployed site.</span></td><td>4</td></tr>
+<tr><td><code>images.alt_missing</code></td><td>Images carry an alt attribute<br><span class="muted">not measured: the page has nothing for this check to judge</span></td><td>1</td></tr>
 <tr><td><code>headers.csp</code></td><td>Not measured for a local file<br><span class="muted">Response headers exist only on a deployed site.</span></td><td>1</td></tr>
 <tr><td><code>headers.frame_protection</code></td><td>Not measured for a local file<br><span class="muted">Response headers exist only on a deployed site.</span></td><td>1</td></tr>
 <tr><td><code>headers.hsts</code></td><td>Not measured for a local file<br><span class="muted">Response headers exist only on a deployed site.</span></td><td>1</td></tr>

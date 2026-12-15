@@ -28,7 +28,7 @@ WEIGHTS = {cid: weight for cid, _label, weight in CATEGORIES}
 LABELS = {cid: label for cid, label, _weight in CATEGORIES}
 
 # Auditor finding code -> (category, title used when the check passes).
-# Codes marked conditional are counted only when the auditor could judge them.
+# A code listed in NEEDS is unknown, not a pass, when the page has nothing for it to judge.
 AUDITOR_CHECKS: dict[str, tuple[str, str]] = {
     "http.error_status": ("crawl_index", "Page returns a successful status"),
     "http.non_html": ("crawl_index", "Response is identified as HTML"),
@@ -56,14 +56,26 @@ AUDITOR_CHECKS: dict[str, tuple[str, str]] = {
     "schema.visible_mismatch": ("structured_data", "Schema values appear in visible text"),
     "manipulation.hidden_instruction": ("content", "No hidden machine-targeted instructions"),
     "manipulation.substantial_hidden_text": ("content", "No substantial hidden text"),
-    "claims.provenance_gap": ("content", "Material claims show a source"),
-    "offer.material_fact_gap": ("content", "Offer shows price or how to get it"),
+}
+# Check code -> the extraction count that must be above zero before the check can pass.
+NEEDS = {
+    "canonical.multiple": "canonical_urls",
+    "canonical.cross_host": "canonical_urls",
+    "canonical.mismatch": "canonical_urls",
+    "headings.multiple_h1": "heading_count",
+    "headings.level_skip": "heading_count",
+    "links.empty_anchor": "link_count",
+    "images.alt_missing": "image_count",
+    "schema.invalid_jsonld": "jsonld_types",
+    "schema.visible_mismatch": "jsonld_types",
 }
 # Reported when they fail, never counted as a pass: absence is ambiguous.
 FAIL_ONLY = {
     "article.author_missing": "content",
     "article.date_missing": "content",
     "content.query_gap": "content",
+    "claims.provenance_gap": "content",  # no finding can mean no claim was made at all
+    "offer.material_fact_gap": "content",  # no finding can mean the page makes no offer
     "canonical.local_fixture_mismatch": "crawl_index",
 }
 
@@ -106,6 +118,8 @@ def from_audit(audit: dict[str, Any], url: str | None = None) -> list[dict[str, 
             or (code in {"canonical.cross_host", "canonical.mismatch"} and no_url)
         )
         reason = "not measured: no robots.txt, sitemap or deployed URL was available for this check" if unknown else ""
+        if not unknown and code in NEEDS and not extraction.get(NEEDS[code]):
+            unknown, reason = True, "not measured: the page has nothing for this check to judge"
         out.append(check(code, category, UNKNOWN if unknown else PASS, title, reason, url=url))
     for code, category in FAIL_ONLY.items():
         row = failed.get(code)

@@ -80,7 +80,7 @@ Protocol checks for a sitemap and one level of index children. A local file need
 
 ### `od.py hosts <canonical-url>`
 
-Fetches the http form, the www or bare-domain form and each `--old-host`, on `/` and each `--path`, and checks that every one reaches the canonical URL through permanent redirects.
+Fetches the http form, the www or bare-domain form and each `--old-host` with and without www, on `/` and each `--path`, and checks that every one reaches the canonical URL through permanent redirects.
 
 ```bash
 python scripts/od.py hosts https://example.com/ --old-host old-example.com --path /about

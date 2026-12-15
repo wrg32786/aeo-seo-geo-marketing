@@ -28,6 +28,7 @@ from od_source import bare_host, origin_of, to_document
 
 SCHEMA_VERSION = "organic-discovery/site-audit/1.0"
 MAX_PAGES_CEILING = 200
+HOST_PATHS = 3  # deep paths tested on each alternate host, next to "/"
 CRAWL_AGENT = "OrganicDiscovery"
 SKIP_EXTENSIONS = (".pdf", ".jpg", ".jpeg", ".png", ".gif", ".webp", ".avif", ".svg", ".zip", ".mp4", ".mp3", ".css", ".js", ".xml", ".json", ".txt", ".ico", ".woff", ".woff2")
 
@@ -141,8 +142,12 @@ def run_site_audit(source: Any, start_url: str, *, max_pages: int = 25, old_host
         checks += llms_rows
 
     if check_hosts:
-        checks += host_checks(source, start, old_hosts=old_hosts)
-    checks += header_checks(home.final_url, None if getattr(source, "kind", "remote") == "local" else home.headers)
+        # A move is only finished when deep URLs forward too, so test a few real paths next to "/".
+        known = sorted(listed) + (_internal_links(home.text, home.final_url) if home.ok else [])
+        deep = [urllib.parse.urlsplit(url).path for url in known if bare_host(url) == bare_host(start)]
+        checks += host_checks(source, start, old_hosts=old_hosts, paths=["/"] + [path for path in dict.fromkeys(deep) if path not in {"", "/"}][:HOST_PATHS])
+    # A block or error response carries the headers of the block page, not of the site.
+    checks += header_checks(home.final_url, None if getattr(source, "kind", "remote") == "local" or not home.ok else home.headers)
 
     # Sitemap URLs first, then links found while crawling.
     queue = [start] + [url for url in sorted(listed) if bare_host(url) == bare_host(start) and url != start]
@@ -186,7 +191,13 @@ def run_site_audit(source: Any, start_url: str, *, max_pages: int = 25, old_host
         audit, _orders, _report = audit_document(document, queries=queries if url == start else None)
         # robots.txt is judged once for the site. Keep a page record only when
         # that page is blocked for a crawler the root path allows.
-        checks += [row for row in from_audit(audit, url) if not row["id"].startswith("robots.") or (row["status"] == FAIL and not set(row["evidence"].get("crawlers", [])) <= root_blocked)]
+        rows = [row for row in from_audit(audit, url) if not row["id"].startswith("robots.") or (row["status"] == FAIL and not set(row["evidence"].get("crawlers", [])) <= root_blocked)]
+        if not page.ok:
+            # The body is an error or block page. Report the status once and judge nothing in the body.
+            rows = [row if row["id"].startswith(("http.error_status", "robots.", "sitemap.")) else check(row["id"], row["category"], UNKNOWN, "Not measured: the page did not load", f"The start page answered HTTP {page.status}, so its body is not the real page.", url=url) for row in rows]
+            audit["findings"] = [row for row in audit["findings"] if row["code"].startswith(("http.error_status", "robots.", "sitemap."))]
+            audit["extraction"].update({"title": None, "description": None})
+        checks += rows
         if page.ok:
             checks.append(check("links.broken_internal", "crawl_index", PASS, "Page returns 200", url=url))
         if page.ok:

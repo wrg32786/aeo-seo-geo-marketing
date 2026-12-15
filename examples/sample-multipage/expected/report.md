@@ -216,16 +216,16 @@ Share of named deterministic checks that passed. It is not a ranking, citation o
 | Area | Weight | Passed | Failed | Review | Not measured | Pass rate |
 |---|---|---|---|---|---|---|
 | Crawl and index | 25 | 56 | 2 | 0 | 0 | 97% (56/58) |
-| Host consolidation | 15 | 18 | 7 | 0 | 4 | 72% (18/25) |
+| Host consolidation | 15 | 18 | 7 | 0 | 24 | 72% (18/25) |
 | On-page | 15 | 47 | 3 | 0 | 0 | 94% (47/50) |
 | Structured data | 10 | 21 | 1 | 3 | 0 | 95% (21/22) |
 | AI crawler access | 10 | 10 | 1 | 0 | 0 | 91% (10/11) |
-| Content and E-E-A-T | 10 | 19 | 1 | 1 | 0 | 95% (19/20) |
-| Images | 5 | 6 | 4 | 4 | 0 | 60% (6/10) |
+| Content and E-E-A-T | 10 | 12 | 1 | 1 | 0 | 92% (12/13) |
+| Images | 5 | 5 | 4 | 4 | 1 | 56% (5/9) |
 | Transport and security headers | 5 | 4 | 0 | 0 | 6 | 100% (4/4) |
 | Performance | 5 | 0 | 0 | 0 | 0 | not measured |
 
-Weighted pass rate: **90%** over 95 of 100 weight points.
+Weighted pass rate: **89%** over 95 of 100 weight points.
 Left out because nothing was measured: Performance.
 **3 P0 problem(s) are open, so this percentage is not a health signal.**
 
@@ -242,9 +242,10 @@ Left out because nothing was measured: Performance.
 
 These stay unknown. They are not counted as passes or failures.
 
-- `hosts.http_to_https`: The http address was not measured (1)
-- `hosts.old_host`: The old host address was not measured (2)
-- `hosts.www_apex`: The www or bare domain address was not measured (1)
+- `hosts.http_to_https`: The http address was not measured (4)
+- `hosts.old_host`: The old host address was not measured (16)
+- `hosts.www_apex`: The www or bare domain address was not measured (4)
+- `images.alt_missing`: Images carry an alt attribute (1)
 - `headers.csp`: Not measured for a local file (1)
 - `headers.frame_protection`: Not measured for a local file (1)
 - `headers.hsts`: Not measured for a local file (1)

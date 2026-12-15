@@ -278,7 +278,7 @@
         "passed": 18,
         "failed": 7,
         "review": 0,
-        "unknown": 4,
+        "unknown": 24,
         "pass_rate": {
           "rate": 0.72,
           "numerator": 18,
@@ -331,28 +331,28 @@
         "id": "content",
         "label": "Content and E-E-A-T",
         "weight": 10,
-        "passed": 19,
+        "passed": 12,
         "failed": 1,
         "review": 1,
         "unknown": 0,
         "pass_rate": {
-          "rate": 0.95,
-          "numerator": 19,
-          "denominator": 20
+          "rate": 0.9231,
+          "numerator": 12,
+          "denominator": 13
         }
       },
       {
         "id": "images",
         "label": "Images",
         "weight": 5,
-        "passed": 6,
+        "passed": 5,
         "failed": 4,
         "review": 4,
-        "unknown": 0,
+        "unknown": 1,
         "pass_rate": {
-          "rate": 0.6,
-          "numerator": 6,
-          "denominator": 10
+          "rate": 0.5556,
+          "numerator": 5,
+          "denominator": 9
         }
       },
       {
@@ -385,7 +385,7 @@
       }
     ],
     "weighted_pass_rate": {
-      "rate": 0.8966,
+      "rate": 0.8914,
       "weight_measured": 95,
       "weight_total": 100,
       "categories_not_measured": [
@@ -1083,6 +1083,226 @@
       "fix": []
     },
     {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://www.old.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://www.old.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.http_to_https",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The http address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.www_apex",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The www or bare domain address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://www.new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://old.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://old.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://www.old.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://www.old.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.http_to_https",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The http address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.www_apex",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The www or bare domain address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://www.new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://old.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://old.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://www.old.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://www.old.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.http_to_https",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The http address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.www_apex",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The www or bare domain address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://www.new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://old.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://old.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://www.old.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://www.old.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
       "id": "transport.https",
       "category": "security",
       "status": "unknown",
@@ -1407,17 +1627,6 @@
       "status": "pass",
       "priority": null,
       "title": "No substantial hidden text",
-      "detail": "",
-      "url": "https://new.example/",
-      "evidence": {},
-      "fix": []
-    },
-    {
-      "id": "claims.provenance_gap",
-      "category": "content",
-      "status": "pass",
-      "priority": null,
-      "title": "Material claims show a source",
       "detail": "",
       "url": "https://new.example/",
       "evidence": {},
@@ -2022,28 +2231,6 @@
       "fix": []
     },
     {
-      "id": "claims.provenance_gap",
-      "category": "content",
-      "status": "pass",
-      "priority": null,
-      "title": "Material claims show a source",
-      "detail": "",
-      "url": "https://new.example/about",
-      "evidence": {},
-      "fix": []
-    },
-    {
-      "id": "offer.material_fact_gap",
-      "category": "content",
-      "status": "pass",
-      "priority": null,
-      "title": "Offer shows price or how to get it",
-      "detail": "",
-      "url": "https://new.example/about",
-      "evidence": {},
-      "fix": []
-    },
-    {
       "id": "links.broken_internal",
       "category": "crawl_index",
       "status": "pass",
@@ -2474,10 +2661,10 @@
     {
       "id": "images.alt_missing",
       "category": "images",
-      "status": "pass",
+      "status": "unknown",
       "priority": null,
       "title": "Images carry an alt attribute",
-      "detail": "",
+      "detail": "not measured: the page has nothing for this check to judge",
       "url": "https://new.example/blog/first-post",
       "evidence": {},
       "fix": []
@@ -2521,28 +2708,6 @@
       "status": "pass",
       "priority": null,
       "title": "No substantial hidden text",
-      "detail": "",
-      "url": "https://new.example/blog/first-post",
-      "evidence": {},
-      "fix": []
-    },
-    {
-      "id": "claims.provenance_gap",
-      "category": "content",
-      "status": "pass",
-      "priority": null,
-      "title": "Material claims show a source",
-      "detail": "",
-      "url": "https://new.example/blog/first-post",
-      "evidence": {},
-      "fix": []
-    },
-    {
-      "id": "offer.material_fact_gap",
-      "category": "content",
-      "status": "pass",
-      "priority": null,
-      "title": "Offer shows price or how to get it",
       "detail": "",
       "url": "https://new.example/blog/first-post",
       "evidence": {},
@@ -3044,28 +3209,6 @@
       "status": "pass",
       "priority": null,
       "title": "No substantial hidden text",
-      "detail": "",
-      "url": "https://new.example/pricing",
-      "evidence": {},
-      "fix": []
-    },
-    {
-      "id": "claims.provenance_gap",
-      "category": "content",
-      "status": "pass",
-      "priority": null,
-      "title": "Material claims show a source",
-      "detail": "",
-      "url": "https://new.example/pricing",
-      "evidence": {},
-      "fix": []
-    },
-    {
-      "id": "offer.material_fact_gap",
-      "category": "content",
-      "status": "pass",
-      "priority": null,
-      "title": "Offer shows price or how to get it",
       "detail": "",
       "url": "https://new.example/pricing",
       "evidence": {},

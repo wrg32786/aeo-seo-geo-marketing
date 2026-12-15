@@ -36,9 +36,13 @@ def variants(canonical_url: str, old_hosts: list[str] | None = None, paths: list
         rows.append({"id": "hosts.www_apex", "label": "www or bare domain", "url": f"{parsed.scheme}://{other}{path}", "target": target})
         for old in old_hosts or []:
             old_host = (urllib.parse.urlsplit(old).netloc if "://" in old else old.split("/")[0]).lower()
-            if old_host and old_host not in {host, other}:
-                rows.append({"id": "hosts.old_host", "label": "old host", "url": f"https://{old_host}{path}", "target": target})
-                rows.append({"id": "hosts.old_host", "label": "old host", "url": f"http://{old_host}{path}", "target": target})
+            # An old www host can keep serving 200 after the bare one redirects, so test both forms.
+            twin = old_host[4:] if old_host.startswith("www.") else "www." + old_host
+            for name in dict.fromkeys((old_host, twin)) if old_host else ():
+                if name in {host, other} or any(seen["url"] == f"https://{name}{path}" for seen in rows):
+                    continue
+                rows.append({"id": "hosts.old_host", "label": "old host", "url": f"https://{name}{path}", "target": target})
+                rows.append({"id": "hosts.old_host", "label": "old host", "url": f"http://{name}{path}", "target": target})
     return rows
 
 
@@ -66,7 +70,7 @@ def judge(row: dict[str, str], page: Any) -> dict[str, Any]:
         return check(row["id"], CATEGORY, FAIL, f"The {label} address uses a temporary redirect", f"{url} redirects with HTTP {temporary[0]['status']}. A 301 or 308 tells search engines the move is permanent.", url=url, priority="P2", evidence=evidence, fix=["change the redirect to 301"])
     if len(hops) > 2:
         return check(row["id"], CATEGORY, FAIL, f"The {label} address takes {len(hops)} redirects", f"{url} reaches {target} after {len(hops)} hops.", url=url, priority="P3", evidence=evidence, fix=["redirect to the final URL in one hop"])
-    return check(row["id"], CATEGORY, PASS, f"The {label} address 301s to the canonical host", url=url, evidence=evidence)
+    return check(row["id"], CATEGORY, PASS, f"The {label} address permanently redirects {urllib.parse.urlsplit(url).path or '/'} to the same path on the canonical host", url=url, evidence=evidence)
 
 
 def host_checks(source: Any, canonical_url: str, *, old_hosts: list[str] | None = None, paths: list[str] | None = None) -> list[dict[str, Any]]:

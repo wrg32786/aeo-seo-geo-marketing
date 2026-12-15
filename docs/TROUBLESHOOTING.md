@@ -54,6 +54,8 @@ python scripts/od.py doctor
 
 **llms.txt is missing and nothing failed.** Correct. It is optional.
 
+**A sitemap over 2 MB shows as `unknown` and its URLs are not crawled.** The default `--max-bytes` is 2,000,000, so a larger sitemap is not read and the 50 MB limit check cannot run on it. Raise the limit, for example `--max-bytes 60000000`.
+
 **A `.xml.gz` sitemap shows as `unknown`.** Compressed sitemaps are valid but are not decompressed here. Point the command at an uncompressed copy to check it.
 
 **`--base-url must be the site root`.** A local folder is served as the root of the host. For a site that lives under a path, point the command at the folder that maps to the host root.

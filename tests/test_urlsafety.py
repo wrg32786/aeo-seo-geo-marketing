@@ -81,5 +81,24 @@ class UrlSafetyTests(unittest.TestCase):
         self.assertIn("not a file", str(caught.exception), "a Windows drive path is a file path, not a URL scheme")
 
 
+class MalformedHostTests(unittest.TestCase):
+    """A host label a server can put in a redirect or a sitemap must not raise a traceback."""
+
+    def test_empty_or_long_label_is_an_audit_error(self) -> None:
+        from od_fetch import AuditError, resolve_public_host, validate_public_url
+
+        for host in ("a..b", "a" * 64 + ".example"):
+            with self.assertRaises(AuditError):
+                resolve_public_host(host, 80)
+            with self.assertRaises(AuditError):
+                validate_public_url(f"http://{host}/s.xml")
+
+    def test_unparseable_link_is_not_a_url(self) -> None:
+        from od_site_cli import _is_url
+
+        self.assertFalse(_is_url("http://[bad/"))
+        self.assertTrue(_is_url("https://site.test/"))
+
+
 if __name__ == "__main__":
     unittest.main()

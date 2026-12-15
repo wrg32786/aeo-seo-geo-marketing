@@ -64,7 +64,7 @@ Status words: **closed** (we now do this), **partly** (we do the core of it, the
 | Gap | claude-seo v3.0.0 | We had | v0.6.0 | Status |
 |---|---|---|---|---|
 | Docs | ARCHITECTURE, COMMANDS, INSTALLATION, TROUBLESHOOTING, MCP, migration | ROADMAP, DEFINITION-OF-DONE, PRODUCT-VISION, SELF-AUDIT | adds ARCHITECTURE, COMMANDS, INSTALLATION, TROUBLESHOOTING, this file | closed |
-| Tests | 229 test files | 23 tests in 3 files | 128 tests in 17 files, none using the network | partly. Far fewer, for a far smaller surface |
+| Tests | 229 test files | 23 tests in 3 files | 136 tests in 17 files, none using the network | partly. Far fewer, for a far smaller surface |
 | CI | 3 workflows including a Windows smoke job | 1 workflow, Linux, Python 3.11 and 3.13 | same workflow; the validator it runs now also regenerates the site example. A Windows job, installer run and explicit site `cmp` are prepared in `docs/ci-workflow-additions.patch` | partly. The patch is not applied |
 | SSRF and DNS rebinding | `url_safety.py`: strict resolve, DNS pinning, blocked metadata hosts, IPv6 transition ranges, CGNAT, obfuscated IPv4, authority confusion, proxy and browser guards | resolve once and connect to the checked address (already pinned), public-IP check, credential rejection, redirect revalidation | `od_urlsafety.py` adds blocked internal hostnames, IPv4-mapped IPv6 unwrapping, NAT64, 6to4, Teredo and CGNAT ranges, obfuscated IPv4 forms, and whitespace, backslash and percent-encoded authority rejection | closed for our fetch path. Proxy and browser guards do not apply: we use neither |
 | Untrusted content rules in prompts | every agent | root skill | every sub-skill and agent, enforced by `validate_layout.py` | closed |

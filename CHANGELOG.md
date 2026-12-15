@@ -4,6 +4,15 @@ All notable changes to Organic Discovery are documented here.
 
 ## Unreleased
 
+Fixes from the review of 0.6.0:
+
+- `od.py site` now tests up to three of the site's own paths, next to `/`, on the http, www and old-host addresses. Before, only `/` was tested, so an old host whose home page redirected passed while its inner pages still answered 200 or all forwarded to the new home page.
+- `hosts` and `site` test each `--old-host` with and without `www`. The pass title names the path that was tested.
+- A host name with an empty or over-long label, and an unparseable link in `llms.txt`, now give an input error or an unmeasured link. Before, they gave a traceback.
+- When the start page does not answer 2xx, the site audit reports `http.error_status` and leaves the page's other checks and its security headers `unknown`. Before, it judged the body of the error page.
+- A check with nothing to judge is `unknown`, not a pass: canonical checks with no canonical link, heading, link and image checks with none on the page, and JSON-LD checks with no JSON-LD. `claims.provenance_gap` and `offer.material_fact_gap` are reported when they fail and are no longer counted as passes.
+- The multi-page example outputs were regenerated for these changes. The suite is now 136 tests.
+
 ## 0.6.0 (2026-12-15)
 
 The site toolkit and plugin release. It follows a row-by-row comparison with claude-seo v3.0.0, recorded in `docs/GAP-LIST.md`.

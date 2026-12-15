@@ -147,7 +147,10 @@ def _remote(args: argparse.Namespace) -> RemoteSource:
 
 
 def _is_url(value: str) -> bool:
-    return urllib.parse.urlsplit(value).scheme in {"http", "https"}
+    try:
+        return urllib.parse.urlsplit(value).scheme in {"http", "https"}
+    except ValueError:  # for example an unclosed IPv6 bracket
+        return False
 
 
 def _read(target: str, args: argparse.Namespace, default_name: str | None = None) -> Fetched:

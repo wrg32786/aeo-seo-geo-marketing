@@ -8,7 +8,7 @@
 
 ### claude-seo
 
-Version 0.6.0 was built after a side-by-side comparison with [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) v3.0.0, which is MIT licensed, Copyright (c) 2026 agricidaniel. No file was copied whole. These parts adapt its ideas or data, and each file says so in its header:
+Version 0.6.0 was built after a side-by-side comparison with [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) v3.0.0, which is MIT licensed, Copyright (c) 2026 agricidaniel. No file was copied whole. These parts adapt its ideas or data, and each adapted script says so in its header:
 
 | File here | Adapted from claude-seo | What was taken |
 |---|---|---|

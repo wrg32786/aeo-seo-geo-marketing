@@ -15,7 +15,7 @@ Organic Discovery currently ships:
 - a Claude Code plugin manifest, 13 sub-skills, 6 subagent definitions, `install.sh` and `install.ps1`;
 - versioned schemas;
 - three reproducible offline examples;
-- 128 focused regression tests;
+- 136 focused regression tests;
 - Python 3.11 and 3.13 CI on Linux;
 - evidence, platform, vertical, regional, source-earning, execution, and measurement references.
 

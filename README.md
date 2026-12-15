@@ -185,7 +185,7 @@ and define measurement, stop rules, and rollback.
 
 ## Evidence and limits
 
-- **What has been shown:** the CLI is deterministic. CI runs 128 unit tests and regenerates three offline examples byte for byte on Python 3.11 and 3.13 for every push and pull request. The README you are reading passes the bundled front-page check.
+- **What has been shown:** the CLI is deterministic. CI runs 136 unit tests and regenerates three offline examples byte for byte on Python 3.11 and 3.13 for every push and pull request. The README you are reading passes the bundled front-page check.
 - **What it is not:** there is no published evidence yet that using this skill gets a site or repo cited by any AI engine. This repo has not yet measured its own citation results. The playbook treats each tactic as an experiment to measure, not a guarantee.
 - **Where the playbook comes from:** current platform documentation (Google Search Central, OpenAI's crawler docs), published studies and field reports, each labeled by evidence class in [`references/source-register.md`](references/source-register.md) and the evidence notes in [`references/playbook.md`](references/playbook.md). Studies of AI citations disagree, often because they count differently; the docs say so where it matters.
 - **Known limitations:** the crawler reads the initial HTML and does not run JavaScript, so content a browser adds later is not seen. The site crawl stops at 200 pages. Image file weight is not measured. There is no backlink, keyword or ranking data, and no live multi-engine scheduler; citation checks are run by hand or exported from another tracker. `install.ps1` and the Windows portability fixes were written on Linux and have not been run on Windows; a Windows CI job is prepared in `docs/ci-workflow-additions.patch` and not applied yet.
@@ -204,7 +204,7 @@ The repository does **not yet ship** browser rendering, backlink or keyword data
 | `.validation-output/` inside the clone | `validate_skill.py` writes test output here and deletes it before it exits | Nothing to undo |
 | The `--output` path you pass | `od.py` writes JSON and Markdown reports only there | Delete the output folder |
 
-**Network and data.** Install uses git to clone from GitHub. `validate_skill.py`, `check_front_page.py` and the `facts`, `shelf` and `wedge` commands make no network calls. `od.py audit <url>` fetches that URL, its `/robots.txt` and one sitemap. `od.py site <url>` fetches up to the page limit on that one host, plus its robots.txt, sitemaps, `llms.txt` and the http, www and old-host forms of the start URL, one request at a time. Every fetch has a timeout, a size limit and a block on private network addresses. `od.py psi` and `--psi` send the page URL to Google's PageSpeed Insights API, and only when you ask. Nothing is sent anywhere else, and there is no telemetry. Your agent's own web searches and its model provider are outside this tool.
+**Network and data.** Install uses git to clone from GitHub. `validate_skill.py`, `check_front_page.py` and the `facts`, `shelf` and `wedge` commands make no network calls. `od.py audit <url>` fetches that URL, its `/robots.txt` and one sitemap. `od.py site <url>` audits up to the page limit on that one host, plus its robots.txt, sitemaps, `llms.txt` and the http, www and old-host forms of the start URL and of up to three more of the site's paths, one request at a time. A sitemap that robots.txt names on another host is fetched, and a redirect to another host is followed, both under the same public-address rule. Every fetch has a timeout, a size limit and a block on private network addresses. `od.py psi` and `--psi` send the page URL to Google's PageSpeed Insights API, and only when you ask. Nothing is sent anywhere else, and there is no telemetry. Your agent's own web searches and its model provider are outside this tool.
 
 ## FAQ
 
@@ -254,7 +254,7 @@ No. The site report shows a pass rate per area, which is the share of named chec
 
 ### How do I check that my old domain redirects properly after a move?
 
-Run `python scripts/od.py hosts https://new-domain.example/ --old-host old-domain.example`. It fetches the old host, the www form and the http form and reports any that answer 200, use a temporary redirect, drop the path or take several hops. Then run `od.py site` with the same `--old-host` to find canonical tags, `og:url`, links, JSON-LD and sitemap entries still naming the old domain. [`references/domain-move.md`](references/domain-move.md) has the full run order.
+Run `python scripts/od.py hosts https://new-domain.example/ --old-host old-domain.example`. It fetches the old host with and without www, the www form and the http form, and reports any that answer 200, use a temporary redirect or take several hops. Only the home page is tested unless you add `--path /pricing` (repeatable), which also catches a redirect that drops the path. Then run `od.py site` with the same `--old-host`: it tests up to three of the site's own paths on each old address and finds canonical tags, `og:url`, links, JSON-LD and sitemap entries still naming the old domain. [`references/domain-move.md`](references/domain-move.md) has the full run order.
 
 ### Is Organic Discovery free?
 
@@ -281,7 +281,7 @@ Version `0.6.0` ships the site toolkit described under [Site audit](#site-audit)
 4. **Wedge planning**: hard rejection of locked, unsafe, unsupported, unavailable, or fabricated opportunities.
 5. **Front-page check**: `python scripts/check_front_page.py README.md` checks a Markdown front page for a direct-answer opener, FAQ, evidence and limits, install, machine changes, alternatives, dashes and superlatives.
 
-It also ships stable JSON Schemas for normalized facts, observations, shelf maps, and wedge plans; three offline fixtures with committed expected outputs; 128 focused regression tests; Python 3.11 and 3.13 CI on Linux; and the playbook templates in [`templates/`](templates/).
+It also ships stable JSON Schemas for normalized facts, observations, shelf maps, and wedge plans; three offline fixtures with committed expected outputs; 136 focused regression tests; Python 3.11 and 3.13 CI on Linux; and the playbook templates in [`templates/`](templates/).
 
 Quick start from a clone:
 

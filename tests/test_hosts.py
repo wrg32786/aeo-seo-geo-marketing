@@ -18,7 +18,10 @@ class HostConsolidationTests(unittest.TestCase):
         urls = [row["url"] for row in variants(CANON, ["old.example", "https://www.new.example/"], ["/", "/about"])]
         self.assertEqual(urls[:4], ["http://new.example/", "https://www.new.example/", "https://old.example/", "http://old.example/"])
         self.assertIn("https://old.example/about", urls)
-        self.assertEqual(len(urls), 8, "the www form of the canonical host is not an old host")
+        self.assertEqual(len(urls), 12, "the www form of the canonical host is not an old host")
+        self.assertIn("https://www.old.example/about", urls, "the www twin of an old host is tested too")
+        twins = [row["url"] for row in variants(CANON, ["www.old.example", "old.example"])]
+        self.assertEqual(twins.count("https://old.example/"), 1, "naming both forms does not test either twice")
         self.assertEqual(variants("https://www.site.test/")[1]["url"], "https://site.test/")
 
     def test_old_host_that_still_serves_200_is_p0(self) -> None:
@@ -54,6 +57,12 @@ class HostConsolidationTests(unittest.TestCase):
         got = {row["url"]: row for row in host_checks(source, CANON, old_hosts=["old.example"], paths=["/about"])}
         self.assertEqual(got["https://old.example/about"]["status"], "fail")
         self.assertIn("somewhere else", got["https://old.example/about"]["title"])
+
+    def test_pass_title_names_the_path_that_was_tested(self) -> None:
+        source = _support.FakeSource({"https://old.example/about": _support.page("https://old.example/about", final=CANON + "about", redirects=[hop("https://old.example/about", CANON + "about")])})
+        got = {row["url"]: row for row in host_checks(source, CANON, old_hosts=["old.example"], paths=["/about"])}
+        self.assertEqual(got["https://old.example/about"]["status"], "pass")
+        self.assertIn("/about", got["https://old.example/about"]["title"])
 
     def test_local_source_leaves_redirects_unknown(self) -> None:
         source = LocalSource(_support.ROOT / "examples" / "sample-multipage" / "site", CANON)

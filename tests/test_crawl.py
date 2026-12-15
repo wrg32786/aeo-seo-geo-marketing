@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 import _support
+from _support import by_id
 import od
 from od_crawl import add_performance, page_titles, run_site_audit
 from od_fetch import AuditError
@@ -44,6 +45,48 @@ def fake_site(extra: dict | None = None, robots: str = "User-agent: *\nAllow: /\
     }
     data.update(extra or {})
     return _support.FakeSource(data)
+
+
+def moved(url: str, to: str) -> tuple[str, object]:
+    return url, _support.page(url, final=to, redirects=[{"from": url, "to": to, "status": 301}])
+
+
+class ReviewFindingTests(unittest.TestCase):
+    def old_host_rows(self, extra: dict) -> dict[str, str]:
+        result = run_site_audit(fake_site(extra), "https://site.test/", old_hosts=["old.test"])
+        return {row["url"]: (row["status"], row["priority"]) for row in result["checks"] if row["id"] == "hosts.old_host"}
+
+    def test_old_host_deep_page_that_still_serves_200_is_p0(self) -> None:
+        got = self.old_host_rows(dict([moved("https://old.test/", "https://site.test/"), ("https://old.test/a", _support.page("https://old.test/a", "<html>old copy</html>"))]))
+        self.assertEqual(got["https://old.test/"], ("pass", None))
+        self.assertEqual(got["https://old.test/a"], ("fail", "P0"), "only the old home page redirects")
+
+    def test_old_host_that_sends_every_path_to_the_home_page_fails(self) -> None:
+        got = self.old_host_rows(dict([moved("https://old.test/", "https://site.test/"), moved("https://old.test/a", "https://site.test/")]))
+        self.assertEqual(got["https://old.test/a"], ("fail", "P1"))
+
+    def test_old_www_host_is_fetched(self) -> None:
+        got = self.old_host_rows({"https://www.old.test/": _support.page("https://www.old.test/", "<html>old copy</html>")})
+        self.assertEqual(got["https://www.old.test/"], ("fail", "P0"))
+
+    def test_blocked_start_page_reports_the_status_and_nothing_about_the_block_page(self) -> None:
+        block = _support.page("https://site.test/", "<html><body><img src='x.png'><p>Access denied</p></body></html>", status=403)
+        result = run_site_audit(fake_site({"https://site.test/": block}), "https://site.test/", check_hosts=False)
+        home = [row for row in result["checks"] if row["url"] == "https://site.test/" and not row["id"].startswith(("sitemap.", "robots."))]
+        self.assertEqual([row["id"] for row in home if row["status"] == "fail"], ["http.error_status"])
+        self.assertFalse([row["id"] for row in home if row["status"] == "pass"], "an error body earns no passes")
+        self.assertEqual(by_id(home)["images.alt_missing"]["status"], "unknown")
+        self.assertIsNone(result["pages"][0]["title"])
+        self.assertEqual(result["action_plan"][0]["check_id"], "http.error_status")
+
+    def test_nothing_to_judge_is_unknown_not_a_pass(self) -> None:
+        result = run_site_audit(fake_site(), "https://site.test/", check_hosts=False)
+        home = by_id([row for row in result["checks"] if row["url"] == "https://site.test/"])
+        for code in ("images.alt_missing", "schema.invalid_jsonld", "schema.visible_mismatch"):
+            self.assertEqual(home[code]["status"], "unknown", code)  # the page has no images and no JSON-LD
+        self.assertEqual(home["links.empty_anchor"]["status"], "pass", "the page has links, so this was measured")
+        self.assertNotIn("claims.provenance_gap", home, "no claim on the page is not a sourced claim")
+        self.assertNotIn("offer.material_fact_gap", home)
 
 
 class SiteAuditTests(unittest.TestCase):
