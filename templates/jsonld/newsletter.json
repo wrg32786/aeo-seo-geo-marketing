@@ -1,0 +1,33 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://example.com/#organization",
+  "name": "{Newsletter name exactly as shown in the header}",
+  "url": "https://example.com/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://example.com/{logo}.png"
+  },
+  "description": "{Canonical one-sentence description, identical to the entity record}",
+  "founder": {
+    "@type": "Person",
+    "name": "{Founder name exactly as shown}"
+  },
+  "publishingPrinciples": "https://example.com/{editorial-policy}/",
+  "potentialAction": {
+    "@type": "SubscribeAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://example.com/{subscribe-path}/"
+    }
+  },
+  "interactionStatistic": {
+    "@type": "InteractionCounter",
+    "interactionType": "https://schema.org/SubscribeAction",
+    "userInteractionCount": "{Subscriber count shown on the page, digits only}"
+  },
+  "sameAs": [
+    "https://www.instagram.com/{handle}/",
+    "https://x.com/{handle}"
+  ]
+}

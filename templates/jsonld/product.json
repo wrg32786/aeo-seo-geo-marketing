@@ -1,0 +1,22 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://example.com/{product-slug}/#product",
+  "name": "{Product name exactly as shown}",
+  "description": "{Description that matches the visible copy}",
+  "image": [
+    "https://example.com/{image}.jpg"
+  ],
+  "sku": "{SKU shown on the page or in the catalog}",
+  "brand": {
+    "@type": "Brand",
+    "name": "{Brand name}"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/{product-slug}/",
+    "price": "{Current price shown on the page, digits only}",
+    "priceCurrency": "{ISO 4217 code, for example USD}",
+    "availability": "{https://schema.org/InStock or OutOfStock, matching the page}"
+  }
+}

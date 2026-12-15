@@ -39,13 +39,14 @@ from od_shelf import (  # noqa: E402
     write_shelf_outputs,
     write_wedge_plan,
 )
+from od_site_cli import dispatch as dispatch_site, register as register_site  # noqa: E402
 from od_truth import (  # noqa: E402
     TruthError,
     validate_fact_registry,
     write_fact_report,
 )
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 SCHEMA_VERSION = AUDIT_SCHEMA_VERSION  # Backward-compatible auditor test/export alias.
 
 
@@ -59,7 +60,7 @@ def _date(value: str) -> date:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="od.py",
-        description="Organic Discovery deterministic audit, Business Truth, and AI Shelf tools",
+        description="Organic Discovery deterministic audit, site toolkit, Business Truth, and AI Shelf tools",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -137,6 +138,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="optional fact-expiry evaluation date in YYYY-MM-DD",
     )
+    register_site(commands)  # site, page, robots, llms, sitemap, hosts, headers, schema, psi, doctor
     return parser
 
 
@@ -186,11 +188,11 @@ def run_shelf_map(args: argparse.Namespace) -> int:
         facts_report = validate_fact_registry(facts_path, as_of=args.as_of)
         if not facts_report["valid"]:
             raise TruthError("fact registry is invalid; run `od.py facts validate` for details")
-        facts_source = str(facts_path)
+        facts_source = facts_path.as_posix()
     records = load_observations(observations)
     shelf_map = build_shelf_map(
         records,
-        observation_source=str(observations),
+        observation_source=observations.as_posix(),
         facts_report=facts_report,
         facts_source=facts_source,
     )
@@ -224,6 +226,9 @@ def run_wedge_plan(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # a cp1252 Windows pipe cannot carry page text
+        if hasattr(stream, "reconfigure") and (stream.encoding or "").lower().replace("-", "") != "utf8":
+            stream.reconfigure(encoding="utf-8", errors="replace")
     args = build_parser().parse_args(argv)
     try:
         if args.command == "audit":
@@ -234,7 +239,8 @@ def main(argv: list[str] | None = None) -> int:
             return run_shelf_map(args)
         if args.command == "wedge" and args.wedge_command == "plan":
             return run_wedge_plan(args)
-        return 2
+        site_result = dispatch_site(args)
+        return 2 if site_result is None else site_result
     except (AuditError, TruthError, ShelfError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

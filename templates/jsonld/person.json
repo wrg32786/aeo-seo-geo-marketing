@@ -1,0 +1,22 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://example.com/about/#person",
+  "name": "{Full name exactly as shown on the page}",
+  "url": "https://example.com/about/",
+  "image": "https://example.com/{portrait}.jpg",
+  "jobTitle": "{Role exactly as shown on the page}",
+  "description": "{One-sentence bio that matches the visible bio}",
+  "worksFor": {
+    "@type": "Organization",
+    "@id": "https://example.com/#organization",
+    "name": "{Organization name}"
+  },
+  "knowsAbout": [
+    "{Topic the page shows this person writes or works on}"
+  ],
+  "sameAs": [
+    "https://github.com/{handle}",
+    "https://www.linkedin.com/in/{handle}/"
+  ]
+}
