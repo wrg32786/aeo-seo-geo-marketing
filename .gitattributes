@@ -1,0 +1,7 @@
+# Committed fixtures are compared byte for byte, so every text file is LF on every platform.
+* text=auto eol=lf
+*.ps1 text eol=lf
+*.png binary
+*.jpg binary
+# Committed with CRLF before this file existed. Leave its bytes alone.
+examples/sample-shelf/fact-registry.csv -text

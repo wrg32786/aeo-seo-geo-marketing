@@ -1,0 +1,8 @@
+# Field Notes
+
+> A weekly email letter about running a small team.
+
+## Pages
+
+- [About](https://new.example/about): who writes the letter and how to reach us
+- [Pricing](https://old.example/pricing): what membership costs

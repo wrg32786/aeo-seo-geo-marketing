@@ -1,0 +1,3595 @@
+{
+  "schema_version": "organic-discovery/site-audit/1.0",
+  "target": {
+    "start_url": "https://new.example/",
+    "source": "local",
+    "old_hosts": [
+      "old.example"
+    ]
+  },
+  "crawl": {
+    "pages_audited": 5,
+    "max_pages": 25,
+    "truncated": false,
+    "sitemap_url_count": 4,
+    "skipped_by_robots": []
+  },
+  "pages": [
+    {
+      "url": "https://new.example/",
+      "final_url": "https://new.example/",
+      "status": 200,
+      "title": "Field Notes: a weekly letter about small-team operations",
+      "description": "Field Notes is a weekly email letter about running a small team. Each issue covers one process, with the template we use.",
+      "visible_word_count": 190,
+      "jsonld_types": [
+        "Organization"
+      ],
+      "canonical_urls": [
+        "https://new.example/"
+      ],
+      "in_sitemap": true,
+      "finding_codes": [
+        "robots.ai_search_blocked",
+        "offer.material_fact_gap"
+      ]
+    },
+    {
+      "url": "https://new.example/about",
+      "final_url": "https://new.example/about",
+      "status": 200,
+      "title": "About Field Notes and how to contact us",
+      "description": "Who writes Field Notes, how the letter is funded, how to contact the editor and what we do with your email address.",
+      "visible_word_count": 192,
+      "jsonld_types": [
+        "Person"
+      ],
+      "canonical_urls": [
+        "https://new.example/about"
+      ],
+      "in_sitemap": true,
+      "finding_codes": [
+        "robots.ai_search_blocked"
+      ]
+    },
+    {
+      "url": "https://new.example/blog/first-post",
+      "final_url": "https://new.example/blog/first-post",
+      "status": 200,
+      "title": "About Field Notes and how to contact us",
+      "description": "A weekly review is a 30 minute meeting with a fixed agenda. This issue gives the agenda and the note template.",
+      "visible_word_count": 178,
+      "jsonld_types": [
+        "BlogPosting",
+        "Person"
+      ],
+      "canonical_urls": [
+        "https://new.example/blog/first-post"
+      ],
+      "in_sitemap": true,
+      "finding_codes": [
+        "robots.ai_search_blocked"
+      ]
+    },
+    {
+      "url": "https://new.example/pricing",
+      "final_url": "https://new.example/pricing",
+      "status": 200,
+      "title": "Field Notes membership pricing",
+      "description": null,
+      "visible_word_count": 25,
+      "jsonld_types": [
+        "Offer",
+        "Product"
+      ],
+      "canonical_urls": [
+        "https://new.example/pricing"
+      ],
+      "in_sitemap": false,
+      "finding_codes": [
+        "robots.ai_search_blocked",
+        "images.alt_missing",
+        "metadata.description_missing",
+        "sitemap.target_missing"
+      ]
+    },
+    {
+      "url": "https://new.example/join",
+      "final_url": "https://new.example/join",
+      "status": 404,
+      "title": null,
+      "description": null,
+      "in_sitemap": false,
+      "finding_codes": [
+        "links.broken_internal"
+      ]
+    }
+  ],
+  "robots": {
+    "url": "https://new.example/robots.txt",
+    "status": 200,
+    "policy": [
+      {
+        "crawler": "Googlebot",
+        "operator": "Google",
+        "role": "search",
+        "allowed": true,
+        "matched_group": "*"
+      },
+      {
+        "crawler": "bingbot",
+        "operator": "Microsoft",
+        "role": "search",
+        "allowed": true,
+        "matched_group": "*"
+      },
+      {
+        "crawler": "OAI-SearchBot",
+        "operator": "OpenAI",
+        "role": "ai_search",
+        "allowed": true,
+        "matched_group": "*"
+      },
+      {
+        "crawler": "Claude-SearchBot",
+        "operator": "Anthropic",
+        "role": "ai_search",
+        "allowed": true,
+        "matched_group": "*"
+      },
+      {
+        "crawler": "PerplexityBot",
+        "operator": "Perplexity",
+        "role": "ai_search",
+        "allowed": false,
+        "matched_group": "perplexitybot"
+      },
+      {
+        "crawler": "ChatGPT-User",
+        "operator": "OpenAI",
+        "role": "user_fetch",
+        "allowed": true,
+        "matched_group": "*"
+      },
+      {
+        "crawler": "Claude-User",
+        "operator": "Anthropic",
+        "role": "user_fetch",
+        "allowed": true,
+        "matched_group": "*"
+      },
+      {
+        "crawler": "Perplexity-User",
+        "operator": "Perplexity",
+        "role": "user_fetch",
+        "allowed": true,
+        "matched_group": "*"
+      },
+      {
+        "crawler": "GPTBot",
+        "operator": "OpenAI",
+        "role": "training",
+        "allowed": false,
+        "matched_group": "gptbot"
+      },
+      {
+        "crawler": "ClaudeBot",
+        "operator": "Anthropic",
+        "role": "training",
+        "allowed": true,
+        "matched_group": "*"
+      },
+      {
+        "crawler": "Google-Extended",
+        "operator": "Google",
+        "role": "training",
+        "allowed": true,
+        "matched_group": "*"
+      },
+      {
+        "crawler": "Applebot-Extended",
+        "operator": "Apple",
+        "role": "training",
+        "allowed": true,
+        "matched_group": "*"
+      },
+      {
+        "crawler": "CCBot",
+        "operator": "Common Crawl",
+        "role": "training",
+        "allowed": true,
+        "matched_group": "*"
+      },
+      {
+        "crawler": "meta-externalagent",
+        "operator": "Meta",
+        "role": "training",
+        "allowed": true,
+        "matched_group": "*"
+      },
+      {
+        "crawler": "Bytespider",
+        "operator": "ByteDance",
+        "role": "training",
+        "allowed": true,
+        "matched_group": "*"
+      },
+      {
+        "crawler": "Amazonbot",
+        "operator": "Amazon",
+        "role": "training",
+        "allowed": true,
+        "matched_group": "*"
+      }
+    ],
+    "sitemaps": [
+      "https://new.example/sitemap.xml"
+    ],
+    "training_note": "Training crawlers are listed for information. Blocking them is the owner's choice and does not change AI search citation."
+  },
+  "sitemap": {
+    "files": [
+      {
+        "url": "https://new.example/sitemap.xml",
+        "status": 200,
+        "kind": "urlset",
+        "url_count": 4
+      }
+    ],
+    "url_count": 4
+  },
+  "llms": {
+    "present": true,
+    "valid": false,
+    "url": "https://new.example/llms.txt",
+    "title": "Field Notes",
+    "summary": "A weekly email letter about running a small team.",
+    "sections": [
+      {
+        "title": "Pages",
+        "link_count": 2
+      }
+    ],
+    "link_count": 2
+  },
+  "performance": null,
+  "scorecard": {
+    "method": "references/scoring.md",
+    "meaning": "Share of named deterministic checks that passed. It is not a ranking, citation or traffic prediction.",
+    "categories": [
+      {
+        "id": "crawl_index",
+        "label": "Crawl and index",
+        "weight": 25,
+        "passed": 56,
+        "failed": 2,
+        "review": 0,
+        "unknown": 0,
+        "pass_rate": {
+          "rate": 0.9655,
+          "numerator": 56,
+          "denominator": 58
+        }
+      },
+      {
+        "id": "hosts",
+        "label": "Host consolidation",
+        "weight": 15,
+        "passed": 18,
+        "failed": 7,
+        "review": 0,
+        "unknown": 24,
+        "pass_rate": {
+          "rate": 0.72,
+          "numerator": 18,
+          "denominator": 25
+        }
+      },
+      {
+        "id": "on_page",
+        "label": "On-page",
+        "weight": 15,
+        "passed": 47,
+        "failed": 3,
+        "review": 0,
+        "unknown": 0,
+        "pass_rate": {
+          "rate": 0.94,
+          "numerator": 47,
+          "denominator": 50
+        }
+      },
+      {
+        "id": "structured_data",
+        "label": "Structured data",
+        "weight": 10,
+        "passed": 21,
+        "failed": 1,
+        "review": 3,
+        "unknown": 0,
+        "pass_rate": {
+          "rate": 0.9545,
+          "numerator": 21,
+          "denominator": 22
+        }
+      },
+      {
+        "id": "ai_access",
+        "label": "AI crawler access",
+        "weight": 10,
+        "passed": 10,
+        "failed": 1,
+        "review": 0,
+        "unknown": 0,
+        "pass_rate": {
+          "rate": 0.9091,
+          "numerator": 10,
+          "denominator": 11
+        }
+      },
+      {
+        "id": "content",
+        "label": "Content and E-E-A-T",
+        "weight": 10,
+        "passed": 12,
+        "failed": 1,
+        "review": 1,
+        "unknown": 0,
+        "pass_rate": {
+          "rate": 0.9231,
+          "numerator": 12,
+          "denominator": 13
+        }
+      },
+      {
+        "id": "images",
+        "label": "Images",
+        "weight": 5,
+        "passed": 5,
+        "failed": 4,
+        "review": 4,
+        "unknown": 1,
+        "pass_rate": {
+          "rate": 0.5556,
+          "numerator": 5,
+          "denominator": 9
+        }
+      },
+      {
+        "id": "security",
+        "label": "Transport and security headers",
+        "weight": 5,
+        "passed": 4,
+        "failed": 0,
+        "review": 0,
+        "unknown": 6,
+        "pass_rate": {
+          "rate": 1.0,
+          "numerator": 4,
+          "denominator": 4
+        }
+      },
+      {
+        "id": "performance",
+        "label": "Performance",
+        "weight": 5,
+        "passed": 0,
+        "failed": 0,
+        "review": 0,
+        "unknown": 0,
+        "pass_rate": {
+          "rate": null,
+          "numerator": 0,
+          "denominator": 0
+        }
+      }
+    ],
+    "weighted_pass_rate": {
+      "rate": 0.8914,
+      "weight_measured": 95,
+      "weight_total": 100,
+      "categories_not_measured": [
+        "performance"
+      ]
+    }
+  },
+  "action_plan": [
+    {
+      "check_id": "schema.url_host",
+      "category": "hosts",
+      "priority": "P0",
+      "title": "JSON-LD URLs point at another host",
+      "detail": "2 url or @id value(s) are not on new.example. The markup tells parsers the entity lives somewhere else.",
+      "fix": [
+        "rewrite url, @id, mainEntityOfPage and breadcrumb items to the canonical host"
+      ],
+      "urls": [
+        "https://new.example/"
+      ],
+      "evidence": {
+        "examples": [
+          {
+            "type": "Organization",
+            "field": "url",
+            "value": "https://old.example/"
+          },
+          {
+            "type": "Organization",
+            "field": "@id",
+            "value": "https://old.example/#organization"
+          }
+        ]
+      },
+      "rank": 1,
+      "affected_count": 1
+    },
+    {
+      "check_id": "sitemap.cross_host",
+      "category": "hosts",
+      "priority": "P0",
+      "title": "Sitemap lists URLs on another host",
+      "detail": "1 of 4 URLs are not on new.example. 1 of them on an old host. Search engines ignore sitemap entries for a host the sitemap does not belong to.",
+      "fix": [
+        "regenerate the sitemap with the canonical host in every <loc>"
+      ],
+      "urls": [
+        "https://new.example/sitemap.xml"
+      ],
+      "evidence": {
+        "examples": [
+          "https://old.example/pricing"
+        ],
+        "count": 1
+      },
+      "rank": 2,
+      "affected_count": 1
+    },
+    {
+      "check_id": "social.og_url_host",
+      "category": "hosts",
+      "priority": "P0",
+      "title": "og:url points at another host",
+      "detail": "og:url is https://old.example/ but the page is on new.example. Shares and previews credit the other host.",
+      "fix": [
+        "set og:url to this page's canonical URL"
+      ],
+      "urls": [
+        "https://new.example/"
+      ],
+      "evidence": {
+        "og_url": "https://old.example/",
+        "page_host": "new.example"
+      },
+      "rank": 3,
+      "affected_count": 1
+    },
+    {
+      "check_id": "links.broken_internal",
+      "category": "crawl_index",
+      "priority": "P1",
+      "title": "Internal URL returns an error",
+      "detail": "https://new.example/join answered HTTP 404 (linked from https://new.example/pricing).",
+      "fix": [
+        "restore the page, redirect it, or remove the link and the sitemap entry"
+      ],
+      "urls": [
+        "https://new.example/join"
+      ],
+      "evidence": {
+        "status": 404,
+        "linked_from": "https://new.example/pricing",
+        "in_sitemap": false
+      },
+      "rank": 4,
+      "affected_count": 1
+    },
+    {
+      "check_id": "links.cta_cross_host",
+      "category": "hosts",
+      "priority": "P1",
+      "title": "Call-to-action links leave the site",
+      "detail": "1 of 1 call-to-action link(s) go to another host. Expected for a checkout or newsletter provider; a bug if it is your old domain.",
+      "fix": [
+        "point each call to action at the canonical host"
+      ],
+      "urls": [
+        "https://new.example/"
+      ],
+      "evidence": {
+        "examples": [
+          {
+            "href": "https://old.example/subscribe",
+            "text": "Subscribe to the letter"
+          }
+        ]
+      },
+      "rank": 5,
+      "affected_count": 1
+    },
+    {
+      "check_id": "links.old_host",
+      "category": "hosts",
+      "priority": "P1",
+      "title": "Links point at an old host",
+      "detail": "1 link(s) on this page still go to a host you are moving away from.",
+      "fix": [
+        "rewrite the links to the canonical host"
+      ],
+      "urls": [
+        "https://new.example/"
+      ],
+      "evidence": {
+        "count": 1,
+        "examples": [
+          {
+            "href": "https://old.example/subscribe",
+            "text": "Subscribe to the letter"
+          }
+        ]
+      },
+      "rank": 6,
+      "affected_count": 1
+    },
+    {
+      "check_id": "social.og_image_host",
+      "category": "hosts",
+      "priority": "P1",
+      "title": "og:image is served from an old host",
+      "detail": "og:image is https://old.example/img/card.png. The preview image breaks when the old host goes away.",
+      "fix": [
+        "host the image on the canonical host and update og:image"
+      ],
+      "urls": [
+        "https://new.example/"
+      ],
+      "evidence": {
+        "og_image": "https://old.example/img/card.png"
+      },
+      "rank": 7,
+      "affected_count": 1
+    },
+    {
+      "check_id": "robots.ai_search.perplexitybot",
+      "category": "ai_access",
+      "priority": "P1",
+      "title": "PerplexityBot is blocked from /",
+      "detail": "PerplexityBot is how Perplexity finds pages to cite in its search answers. This is separate from model training.",
+      "fix": [
+        "add a User-agent: PerplexityBot group with Allow: / if you want Perplexity search to cite the site",
+        "leave the training crawler rules as they are"
+      ],
+      "urls": [
+        "https://new.example/robots.txt"
+      ],
+      "evidence": {
+        "crawler": "PerplexityBot",
+        "operator": "Perplexity",
+        "matched_group": "perplexitybot",
+        "path": "/"
+      },
+      "rank": 8,
+      "affected_count": 1
+    },
+    {
+      "check_id": "sitemap.target_missing",
+      "category": "crawl_index",
+      "priority": "P2",
+      "title": "Fetched page is absent from the sitemap",
+      "detail": "The final URL is not listed in the sampled sitemap.",
+      "fix": [
+        "add the intended canonical URL when sitemap inclusion is appropriate"
+      ],
+      "urls": [
+        "https://new.example/pricing"
+      ],
+      "evidence": {
+        "final_url": "https://new.example/pricing",
+        "sitemap_source": "https://new.example/sitemap.xml"
+      },
+      "rank": 9,
+      "affected_count": 1
+    },
+    {
+      "check_id": "metadata.title_duplicate",
+      "category": "on_page",
+      "priority": "P2",
+      "title": "Pages share the same title",
+      "detail": "This title is also used by 1 other page(s), so search results cannot tell them apart.",
+      "fix": [
+        "give each page its own title that says what that page answers"
+      ],
+      "urls": [
+        "https://new.example/about",
+        "https://new.example/blog/first-post"
+      ],
+      "evidence": {
+        "value": "About Field Notes and how to contact us",
+        "also_on": [
+          "https://new.example/blog/first-post"
+        ]
+      },
+      "rank": 10,
+      "affected_count": 2
+    },
+    {
+      "check_id": "llms.old_host_links",
+      "category": "hosts",
+      "priority": "P2",
+      "title": "llms.txt links to an old host",
+      "detail": "1 link(s) point at a host you are moving away from.",
+      "fix": [
+        "rewrite the links to the canonical host"
+      ],
+      "urls": [
+        "https://new.example/llms.txt"
+      ],
+      "evidence": {
+        "links": [
+          "https://old.example/pricing"
+        ]
+      },
+      "rank": 11,
+      "affected_count": 1
+    },
+    {
+      "check_id": "metadata.description_missing",
+      "category": "on_page",
+      "priority": "P2",
+      "title": "Meta description is missing",
+      "detail": "No meta description was found.",
+      "fix": [
+        "add a truthful summary for search snippets"
+      ],
+      "urls": [
+        "https://new.example/pricing"
+      ],
+      "evidence": {},
+      "rank": 12,
+      "affected_count": 1
+    },
+    {
+      "check_id": "offer.material_fact_gap",
+      "category": "content",
+      "priority": "P2",
+      "title": "Commercial offer omits a material price or availability fact",
+      "detail": "The page presents an offer but no visible price or explicit availability path was detected.",
+      "fix": [
+        "show current price/availability or clearly explain how to obtain it"
+      ],
+      "urls": [
+        "https://new.example/"
+      ],
+      "evidence": {},
+      "rank": 13,
+      "affected_count": 1
+    },
+    {
+      "check_id": "schema.dates",
+      "category": "structured_data",
+      "priority": "P2",
+      "title": "JSON-LD dates are invalid",
+      "detail": "dateModified 2026-02-01 is earlier than datePublished.",
+      "fix": [
+        "use real ISO 8601 dates that match the visible page"
+      ],
+      "urls": [
+        "https://new.example/blog/first-post"
+      ],
+      "evidence": {
+        "dates": [
+          {
+            "field": "dateModified",
+            "value": "2026-02-01",
+            "problem": "earlier than datePublished"
+          }
+        ]
+      },
+      "rank": 14,
+      "affected_count": 1
+    },
+    {
+      "check_id": "images.alt_missing",
+      "category": "images",
+      "priority": "P2",
+      "title": "Images are missing alternative text",
+      "detail": "Found 1 images without alt text.",
+      "fix": [
+        "add useful alt text or an explicit empty alt for decorative images"
+      ],
+      "urls": [
+        "https://new.example/pricing"
+      ],
+      "evidence": {
+        "examples": [
+          {
+            "src": "/img/library.png",
+            "alt": null
+          }
+        ]
+      },
+      "rank": 15,
+      "affected_count": 1
+    },
+    {
+      "check_id": "images.dimensions",
+      "category": "images",
+      "priority": "P3",
+      "title": "Images have no width and height",
+      "detail": "1 of 1 images reserve no space, so the page shifts as they load (CLS).",
+      "fix": [
+        "add width and height attributes that match the image's aspect ratio"
+      ],
+      "urls": [
+        "https://new.example/",
+        "https://new.example/pricing"
+      ],
+      "evidence": {
+        "count": 1,
+        "examples": [
+          "/img/desk.jpg"
+        ]
+      },
+      "rank": 16,
+      "affected_count": 2
+    },
+    {
+      "check_id": "images.alt_quality",
+      "category": "images",
+      "priority": "P3",
+      "title": "Alt text is a filename, a generic word or very long",
+      "detail": "1 image(s) have alt text that does not describe the image.",
+      "fix": [
+        "describe what the image shows in a short phrase, or use alt=\"\" for decoration"
+      ],
+      "urls": [
+        "https://new.example/pricing"
+      ],
+      "evidence": {
+        "examples": [
+          {
+            "src": "/img/template-1.png",
+            "alt": "image"
+          }
+        ]
+      },
+      "rank": 17,
+      "affected_count": 1
+    }
+  ],
+  "checks": [
+    {
+      "id": "robots.fetch_status",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "robots.txt answers without a server error",
+      "detail": "HTTP 200.",
+      "url": "https://new.example/robots.txt",
+      "evidence": {
+        "status": 200
+      },
+      "fix": []
+    },
+    {
+      "id": "robots.search.googlebot",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Googlebot may fetch /",
+      "detail": "",
+      "url": "https://new.example/robots.txt",
+      "evidence": {
+        "crawler": "Googlebot",
+        "operator": "Google",
+        "matched_group": "*",
+        "path": "/"
+      },
+      "fix": []
+    },
+    {
+      "id": "robots.search.bingbot",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "bingbot may fetch /",
+      "detail": "",
+      "url": "https://new.example/robots.txt",
+      "evidence": {
+        "crawler": "bingbot",
+        "operator": "Microsoft",
+        "matched_group": "*",
+        "path": "/"
+      },
+      "fix": []
+    },
+    {
+      "id": "robots.ai_search.oai-searchbot",
+      "category": "ai_access",
+      "status": "pass",
+      "priority": null,
+      "title": "OAI-SearchBot may fetch /",
+      "detail": "",
+      "url": "https://new.example/robots.txt",
+      "evidence": {
+        "crawler": "OAI-SearchBot",
+        "operator": "OpenAI",
+        "matched_group": "*",
+        "path": "/"
+      },
+      "fix": []
+    },
+    {
+      "id": "robots.ai_search.claude-searchbot",
+      "category": "ai_access",
+      "status": "pass",
+      "priority": null,
+      "title": "Claude-SearchBot may fetch /",
+      "detail": "",
+      "url": "https://new.example/robots.txt",
+      "evidence": {
+        "crawler": "Claude-SearchBot",
+        "operator": "Anthropic",
+        "matched_group": "*",
+        "path": "/"
+      },
+      "fix": []
+    },
+    {
+      "id": "robots.ai_search.perplexitybot",
+      "category": "ai_access",
+      "status": "fail",
+      "priority": "P1",
+      "title": "PerplexityBot is blocked from /",
+      "detail": "PerplexityBot is how Perplexity finds pages to cite in its search answers. This is separate from model training.",
+      "url": "https://new.example/robots.txt",
+      "evidence": {
+        "crawler": "PerplexityBot",
+        "operator": "Perplexity",
+        "matched_group": "perplexitybot",
+        "path": "/"
+      },
+      "fix": [
+        "add a User-agent: PerplexityBot group with Allow: / if you want Perplexity search to cite the site",
+        "leave the training crawler rules as they are"
+      ]
+    },
+    {
+      "id": "robots.ai_user_fetch",
+      "category": "ai_access",
+      "status": "pass",
+      "priority": null,
+      "title": "Assistant fetches made for a user are allowed",
+      "detail": "",
+      "url": "https://new.example/robots.txt",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "robots.sitemap_directive",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "robots.txt names a sitemap",
+      "detail": "",
+      "url": "https://new.example/robots.txt",
+      "evidence": {
+        "sitemaps": [
+          "https://new.example/sitemap.xml"
+        ]
+      },
+      "fix": []
+    },
+    {
+      "id": "sitemap.reachable",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Sitemap returns 200",
+      "detail": "",
+      "url": "https://new.example/sitemap.xml",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.well_formed",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Sitemap XML parses",
+      "detail": "",
+      "url": "https://new.example/sitemap.xml",
+      "evidence": {
+        "kind": "urlset",
+        "entries": 4
+      },
+      "fix": []
+    },
+    {
+      "id": "sitemap.size_limits",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Sitemap is inside the 50,000 URL and 50 MB limits",
+      "detail": "",
+      "url": "https://new.example/sitemap.xml",
+      "evidence": {
+        "entries": 4,
+        "bytes": 433
+      },
+      "fix": []
+    },
+    {
+      "id": "sitemap.loc_valid",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Every <loc> is an absolute URL",
+      "detail": "",
+      "url": "https://new.example/sitemap.xml",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.cross_host",
+      "category": "hosts",
+      "status": "fail",
+      "priority": "P0",
+      "title": "Sitemap lists URLs on another host",
+      "detail": "1 of 4 URLs are not on new.example. 1 of them on an old host. Search engines ignore sitemap entries for a host the sitemap does not belong to.",
+      "url": "https://new.example/sitemap.xml",
+      "evidence": {
+        "examples": [
+          "https://old.example/pricing"
+        ],
+        "count": 1
+      },
+      "fix": [
+        "regenerate the sitemap with the canonical host in every <loc>"
+      ]
+    },
+    {
+      "id": "sitemap.https",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "Sitemap URLs use the site scheme",
+      "detail": "",
+      "url": "https://new.example/sitemap.xml",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.duplicates",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "No URL is listed twice",
+      "detail": "",
+      "url": "https://new.example/sitemap.xml",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.lastmod",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "lastmod values are valid dates",
+      "detail": "",
+      "url": "https://new.example/sitemap.xml",
+      "evidence": {
+        "count": 4
+      },
+      "fix": []
+    },
+    {
+      "id": "llms.html_response",
+      "category": "ai_access",
+      "status": "pass",
+      "priority": null,
+      "title": "llms.txt is served as text",
+      "detail": "",
+      "url": "https://new.example/llms.txt",
+      "evidence": {
+        "content_type": "text/plain; charset=utf-8"
+      },
+      "fix": []
+    },
+    {
+      "id": "llms.h1",
+      "category": "ai_access",
+      "status": "pass",
+      "priority": null,
+      "title": "File opens with one H1 name",
+      "detail": "",
+      "url": "https://new.example/llms.txt",
+      "evidence": {
+        "title": "Field Notes"
+      },
+      "fix": []
+    },
+    {
+      "id": "llms.link_format",
+      "category": "ai_access",
+      "status": "pass",
+      "priority": null,
+      "title": "Every list item is an absolute Markdown link",
+      "detail": "",
+      "url": "https://new.example/llms.txt",
+      "evidence": {
+        "link_count": 2
+      },
+      "fix": []
+    },
+    {
+      "id": "llms.old_host_links",
+      "category": "hosts",
+      "status": "fail",
+      "priority": "P2",
+      "title": "llms.txt links to an old host",
+      "detail": "1 link(s) point at a host you are moving away from.",
+      "url": "https://new.example/llms.txt",
+      "evidence": {
+        "links": [
+          "https://old.example/pricing"
+        ]
+      },
+      "fix": [
+        "rewrite the links to the canonical host"
+      ]
+    },
+    {
+      "id": "hosts.http_to_https",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The http address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.www_apex",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The www or bare domain address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://www.new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://old.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://old.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://www.old.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://www.old.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.http_to_https",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The http address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.www_apex",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The www or bare domain address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://www.new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://old.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://old.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://www.old.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://www.old.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.http_to_https",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The http address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.www_apex",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The www or bare domain address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://www.new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://old.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://old.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://www.old.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://www.old.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.http_to_https",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The http address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.www_apex",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The www or bare domain address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://www.new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://old.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://old.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "https://www.old.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "hosts.old_host",
+      "category": "hosts",
+      "status": "unknown",
+      "priority": null,
+      "title": "The old host address was not measured",
+      "detail": "Redirects cannot be observed from a local folder. Run this against the deployed site.",
+      "url": "http://www.old.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "transport.https",
+      "category": "security",
+      "status": "unknown",
+      "priority": null,
+      "title": "Not measured for a local file",
+      "detail": "Response headers exist only on a deployed site.",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headers.hsts",
+      "category": "security",
+      "status": "unknown",
+      "priority": null,
+      "title": "Not measured for a local file",
+      "detail": "Response headers exist only on a deployed site.",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headers.nosniff",
+      "category": "security",
+      "status": "unknown",
+      "priority": null,
+      "title": "Not measured for a local file",
+      "detail": "Response headers exist only on a deployed site.",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headers.frame_protection",
+      "category": "security",
+      "status": "unknown",
+      "priority": null,
+      "title": "Not measured for a local file",
+      "detail": "Response headers exist only on a deployed site.",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headers.csp",
+      "category": "security",
+      "status": "unknown",
+      "priority": null,
+      "title": "Not measured for a local file",
+      "detail": "Response headers exist only on a deployed site.",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headers.referrer_policy",
+      "category": "security",
+      "status": "unknown",
+      "priority": null,
+      "title": "Not measured for a local file",
+      "detail": "Response headers exist only on a deployed site.",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "http.error_status",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Page returns a successful status",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "http.non_html",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Response is identified as HTML",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "index.noindex",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "No noindex directive",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "canonical.missing",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Canonical link is present",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "canonical.multiple",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Only one canonical link",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "canonical.cross_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "Canonical stays on the fetched host",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "canonical.mismatch",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Canonical matches the fetched URL",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "rendering.javascript_only_risk",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Core content is in the initial HTML",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.html_response",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Sitemap URL returns XML",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.invalid",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Sitemap XML parses",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.target_missing",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Page is listed in the sitemap",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.title_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Title is present",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.description_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Meta description is present",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.lang_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Document language is declared",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "accessibility.viewport_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Viewport metadata is present",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headings.h1_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "One H1 is present",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headings.multiple_h1",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Only one H1",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headings.level_skip",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Heading levels do not skip",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "links.empty_anchor",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Links have accessible text",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "images.alt_missing",
+      "category": "images",
+      "status": "pass",
+      "priority": null,
+      "title": "Images carry an alt attribute",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "schema.invalid_jsonld",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "JSON-LD parses",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "schema.visible_mismatch",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "Schema values appear in visible text",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "manipulation.hidden_instruction",
+      "category": "content",
+      "status": "pass",
+      "priority": null,
+      "title": "No hidden machine-targeted instructions",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "manipulation.substantial_hidden_text",
+      "category": "content",
+      "status": "pass",
+      "priority": null,
+      "title": "No substantial hidden text",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "offer.material_fact_gap",
+      "category": "content",
+      "status": "fail",
+      "priority": "P2",
+      "title": "Commercial offer omits a material price or availability fact",
+      "detail": "The page presents an offer but no visible price or explicit availability path was detected.",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": [
+        "show current price/availability or clearly explain how to obtain it"
+      ]
+    },
+    {
+      "id": "links.broken_internal",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Page returns 200",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "social.og_tags",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Open Graph title, description, image and URL are present",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "social.og_url_host",
+      "category": "hosts",
+      "status": "fail",
+      "priority": "P0",
+      "title": "og:url points at another host",
+      "detail": "og:url is https://old.example/ but the page is on new.example. Shares and previews credit the other host.",
+      "url": "https://new.example/",
+      "evidence": {
+        "og_url": "https://old.example/",
+        "page_host": "new.example"
+      },
+      "fix": [
+        "set og:url to this page's canonical URL"
+      ]
+    },
+    {
+      "id": "social.og_image_host",
+      "category": "hosts",
+      "status": "fail",
+      "priority": "P1",
+      "title": "og:image is served from an old host",
+      "detail": "og:image is https://old.example/img/card.png. The preview image breaks when the old host goes away.",
+      "url": "https://new.example/",
+      "evidence": {
+        "og_image": "https://old.example/img/card.png"
+      },
+      "fix": [
+        "host the image on the canonical host and update og:image"
+      ]
+    },
+    {
+      "id": "links.old_host",
+      "category": "hosts",
+      "status": "fail",
+      "priority": "P1",
+      "title": "Links point at an old host",
+      "detail": "1 link(s) on this page still go to a host you are moving away from.",
+      "url": "https://new.example/",
+      "evidence": {
+        "count": 1,
+        "examples": [
+          {
+            "href": "https://old.example/subscribe",
+            "text": "Subscribe to the letter"
+          }
+        ]
+      },
+      "fix": [
+        "rewrite the links to the canonical host"
+      ]
+    },
+    {
+      "id": "links.cta_cross_host",
+      "category": "hosts",
+      "status": "fail",
+      "priority": "P1",
+      "title": "Call-to-action links leave the site",
+      "detail": "1 of 1 call-to-action link(s) go to another host. Expected for a checkout or newsletter provider; a bug if it is your old domain.",
+      "url": "https://new.example/",
+      "evidence": {
+        "examples": [
+          {
+            "href": "https://old.example/subscribe",
+            "text": "Subscribe to the letter"
+          }
+        ]
+      },
+      "fix": [
+        "point each call to action at the canonical host"
+      ]
+    },
+    {
+      "id": "transport.mixed_content",
+      "category": "security",
+      "status": "pass",
+      "priority": null,
+      "title": "No http resources on the page",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "ai.snippet_blocked",
+      "category": "ai_access",
+      "status": "pass",
+      "priority": null,
+      "title": "Snippets are allowed",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.title_length",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Title length is in the usual display range",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {
+        "length": 56
+      },
+      "fix": []
+    },
+    {
+      "id": "metadata.description_length",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Meta description length is in the usual display range",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {
+        "length": 121
+      },
+      "fix": []
+    },
+    {
+      "id": "images.dimensions",
+      "category": "images",
+      "status": "fail",
+      "priority": "P3",
+      "title": "Images have no width and height",
+      "detail": "1 of 1 images reserve no space, so the page shifts as they load (CLS).",
+      "url": "https://new.example/",
+      "evidence": {
+        "count": 1,
+        "examples": [
+          "/img/desk.jpg"
+        ]
+      },
+      "fix": [
+        "add width and height attributes that match the image's aspect ratio"
+      ]
+    },
+    {
+      "id": "images.alt_quality",
+      "category": "images",
+      "status": "pass",
+      "priority": null,
+      "title": "Alt text is descriptive where present",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "images.format",
+      "category": "images",
+      "status": "review",
+      "priority": "P3",
+      "title": "Images are JPEG, PNG or GIF with no srcset",
+      "detail": "1 image(s) could be offered as WebP or AVIF with a fallback. File weight was not measured.",
+      "url": "https://new.example/",
+      "evidence": {
+        "count": 1,
+        "examples": [
+          "/img/desk.jpg"
+        ]
+      },
+      "fix": []
+    },
+    {
+      "id": "eeat.trust_links",
+      "category": "content",
+      "status": "pass",
+      "priority": null,
+      "title": "Home page links to About, Contact and Privacy",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "content.thin",
+      "category": "content",
+      "status": "pass",
+      "priority": null,
+      "title": "Page has a body of visible text",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {
+        "visible_words": 190
+      },
+      "fix": []
+    },
+    {
+      "id": "schema.home_entity",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "Home page names its entity in JSON-LD",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {
+        "types": [
+          "Organization"
+        ]
+      },
+      "fix": []
+    },
+    {
+      "id": "schema.context",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "Every JSON-LD block declares schema.org",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "schema.placeholders",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "No template placeholders in JSON-LD",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "schema.required_properties",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "Known types carry their required properties",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {
+        "types": [
+          "Organization"
+        ]
+      },
+      "fix": []
+    },
+    {
+      "id": "schema.recommended_properties",
+      "category": "structured_data",
+      "status": "review",
+      "priority": "P3",
+      "title": "Some recommended properties are absent",
+      "detail": "Organization: logo, sameAs. Add them only where the page shows the fact.",
+      "url": "https://new.example/",
+      "evidence": {
+        "gaps": [
+          {
+            "type": "Organization",
+            "missing": [
+              "logo",
+              "sameAs"
+            ]
+          }
+        ]
+      },
+      "fix": []
+    },
+    {
+      "id": "schema.url_host",
+      "category": "hosts",
+      "status": "fail",
+      "priority": "P0",
+      "title": "JSON-LD URLs point at another host",
+      "detail": "2 url or @id value(s) are not on new.example. The markup tells parsers the entity lives somewhere else.",
+      "url": "https://new.example/",
+      "evidence": {
+        "examples": [
+          {
+            "type": "Organization",
+            "field": "url",
+            "value": "https://old.example/"
+          },
+          {
+            "type": "Organization",
+            "field": "@id",
+            "value": "https://old.example/#organization"
+          }
+        ]
+      },
+      "fix": [
+        "rewrite url, @id, mainEntityOfPage and breadcrumb items to the canonical host"
+      ]
+    },
+    {
+      "id": "sitemap.url_status",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Sitemap URL returns 200 without a redirect",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "http.error_status",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Page returns a successful status",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "http.non_html",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Response is identified as HTML",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "index.noindex",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "No noindex directive",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "canonical.missing",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Canonical link is present",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "canonical.multiple",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Only one canonical link",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "canonical.cross_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "Canonical stays on the fetched host",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "canonical.mismatch",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Canonical matches the fetched URL",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "rendering.javascript_only_risk",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Core content is in the initial HTML",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.html_response",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Sitemap URL returns XML",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.invalid",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Sitemap XML parses",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.target_missing",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Page is listed in the sitemap",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.title_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Title is present",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.description_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Meta description is present",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.lang_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Document language is declared",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "accessibility.viewport_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Viewport metadata is present",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headings.h1_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "One H1 is present",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headings.multiple_h1",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Only one H1",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headings.level_skip",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Heading levels do not skip",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "links.empty_anchor",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Links have accessible text",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "images.alt_missing",
+      "category": "images",
+      "status": "pass",
+      "priority": null,
+      "title": "Images carry an alt attribute",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "schema.invalid_jsonld",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "JSON-LD parses",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "schema.visible_mismatch",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "Schema values appear in visible text",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "manipulation.hidden_instruction",
+      "category": "content",
+      "status": "pass",
+      "priority": null,
+      "title": "No hidden machine-targeted instructions",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "manipulation.substantial_hidden_text",
+      "category": "content",
+      "status": "pass",
+      "priority": null,
+      "title": "No substantial hidden text",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "links.broken_internal",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Page returns 200",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "social.og_tags",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Open Graph title, description, image and URL are present",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "social.og_url_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "og:url is on the page host",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {
+        "og_url": "https://new.example/about"
+      },
+      "fix": []
+    },
+    {
+      "id": "social.og_image_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "og:image is on the site's own host",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {
+        "og_image": "https://new.example/img/card.png"
+      },
+      "fix": []
+    },
+    {
+      "id": "links.old_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "No link points at an old host",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "transport.mixed_content",
+      "category": "security",
+      "status": "pass",
+      "priority": null,
+      "title": "No http resources on the page",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "ai.snippet_blocked",
+      "category": "ai_access",
+      "status": "pass",
+      "priority": null,
+      "title": "Snippets are allowed",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.title_length",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Title length is in the usual display range",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {
+        "length": 39
+      },
+      "fix": []
+    },
+    {
+      "id": "metadata.description_length",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Meta description length is in the usual display range",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {
+        "length": 115
+      },
+      "fix": []
+    },
+    {
+      "id": "images.dimensions",
+      "category": "images",
+      "status": "pass",
+      "priority": null,
+      "title": "Every image declares width and height",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {
+        "count": 1
+      },
+      "fix": []
+    },
+    {
+      "id": "images.alt_quality",
+      "category": "images",
+      "status": "pass",
+      "priority": null,
+      "title": "Alt text is descriptive where present",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "images.format",
+      "category": "images",
+      "status": "review",
+      "priority": "P3",
+      "title": "Images are JPEG, PNG or GIF with no srcset",
+      "detail": "1 image(s) could be offered as WebP or AVIF with a fallback. File weight was not measured.",
+      "url": "https://new.example/about",
+      "evidence": {
+        "count": 1,
+        "examples": [
+          "/img/sam.jpg"
+        ]
+      },
+      "fix": []
+    },
+    {
+      "id": "content.thin",
+      "category": "content",
+      "status": "pass",
+      "priority": null,
+      "title": "Page has a body of visible text",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {
+        "visible_words": 192
+      },
+      "fix": []
+    },
+    {
+      "id": "schema.context",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "Every JSON-LD block declares schema.org",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "schema.placeholders",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "No template placeholders in JSON-LD",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "schema.required_properties",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "Known types carry their required properties",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {
+        "types": [
+          "Person"
+        ]
+      },
+      "fix": []
+    },
+    {
+      "id": "schema.url_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "JSON-LD url and @id values are on the page host",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.url_status",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Sitemap URL returns 200 without a redirect",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "http.error_status",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Page returns a successful status",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "http.non_html",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Response is identified as HTML",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "index.noindex",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "No noindex directive",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "canonical.missing",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Canonical link is present",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "canonical.multiple",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Only one canonical link",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "canonical.cross_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "Canonical stays on the fetched host",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "canonical.mismatch",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Canonical matches the fetched URL",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "rendering.javascript_only_risk",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Core content is in the initial HTML",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.html_response",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Sitemap URL returns XML",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.invalid",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Sitemap XML parses",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.target_missing",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Page is listed in the sitemap",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.title_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Title is present",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.description_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Meta description is present",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.lang_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Document language is declared",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "accessibility.viewport_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Viewport metadata is present",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headings.h1_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "One H1 is present",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headings.multiple_h1",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Only one H1",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headings.level_skip",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Heading levels do not skip",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "links.empty_anchor",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Links have accessible text",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "images.alt_missing",
+      "category": "images",
+      "status": "unknown",
+      "priority": null,
+      "title": "Images carry an alt attribute",
+      "detail": "not measured: the page has nothing for this check to judge",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "schema.invalid_jsonld",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "JSON-LD parses",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "schema.visible_mismatch",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "Schema values appear in visible text",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "manipulation.hidden_instruction",
+      "category": "content",
+      "status": "pass",
+      "priority": null,
+      "title": "No hidden machine-targeted instructions",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "manipulation.substantial_hidden_text",
+      "category": "content",
+      "status": "pass",
+      "priority": null,
+      "title": "No substantial hidden text",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "links.broken_internal",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Page returns 200",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "social.og_tags",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Open Graph title, description, image and URL are present",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "social.og_url_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "og:url is on the page host",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {
+        "og_url": "https://new.example/blog/first-post"
+      },
+      "fix": []
+    },
+    {
+      "id": "social.og_image_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "og:image is on the site's own host",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {
+        "og_image": "https://new.example/img/card.png"
+      },
+      "fix": []
+    },
+    {
+      "id": "links.old_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "No link points at an old host",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "transport.mixed_content",
+      "category": "security",
+      "status": "pass",
+      "priority": null,
+      "title": "No http resources on the page",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "ai.snippet_blocked",
+      "category": "ai_access",
+      "status": "pass",
+      "priority": null,
+      "title": "Snippets are allowed",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.title_length",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Title length is in the usual display range",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {
+        "length": 39
+      },
+      "fix": []
+    },
+    {
+      "id": "metadata.description_length",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Meta description length is in the usual display range",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {
+        "length": 110
+      },
+      "fix": []
+    },
+    {
+      "id": "content.thin",
+      "category": "content",
+      "status": "pass",
+      "priority": null,
+      "title": "Page has a body of visible text",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {
+        "visible_words": 178
+      },
+      "fix": []
+    },
+    {
+      "id": "schema.context",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "Every JSON-LD block declares schema.org",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "schema.placeholders",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "No template placeholders in JSON-LD",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "schema.required_properties",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "Known types carry their required properties",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {
+        "types": [
+          "BlogPosting",
+          "Person"
+        ]
+      },
+      "fix": []
+    },
+    {
+      "id": "schema.recommended_properties",
+      "category": "structured_data",
+      "status": "review",
+      "priority": "P3",
+      "title": "Some recommended properties are absent",
+      "detail": "BlogPosting: image. Add them only where the page shows the fact.",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {
+        "gaps": [
+          {
+            "type": "BlogPosting",
+            "missing": [
+              "image"
+            ]
+          }
+        ]
+      },
+      "fix": []
+    },
+    {
+      "id": "schema.dates",
+      "category": "structured_data",
+      "status": "fail",
+      "priority": "P2",
+      "title": "JSON-LD dates are invalid",
+      "detail": "dateModified 2026-02-01 is earlier than datePublished.",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {
+        "dates": [
+          {
+            "field": "dateModified",
+            "value": "2026-02-01",
+            "problem": "earlier than datePublished"
+          }
+        ]
+      },
+      "fix": [
+        "use real ISO 8601 dates that match the visible page"
+      ]
+    },
+    {
+      "id": "schema.url_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "JSON-LD url and @id values are on the page host",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.url_status",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Sitemap URL returns 200 without a redirect",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "http.error_status",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Page returns a successful status",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "http.non_html",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Response is identified as HTML",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "index.noindex",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "No noindex directive",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "canonical.missing",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Canonical link is present",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "canonical.multiple",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Only one canonical link",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "canonical.cross_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "Canonical stays on the fetched host",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "canonical.mismatch",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Canonical matches the fetched URL",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "rendering.javascript_only_risk",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Core content is in the initial HTML",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.html_response",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Sitemap URL returns XML",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.invalid",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Sitemap XML parses",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "sitemap.target_missing",
+      "category": "crawl_index",
+      "status": "fail",
+      "priority": "P2",
+      "title": "Fetched page is absent from the sitemap",
+      "detail": "The final URL is not listed in the sampled sitemap.",
+      "url": "https://new.example/pricing",
+      "evidence": {
+        "final_url": "https://new.example/pricing",
+        "sitemap_source": "https://new.example/sitemap.xml"
+      },
+      "fix": [
+        "add the intended canonical URL when sitemap inclusion is appropriate"
+      ]
+    },
+    {
+      "id": "metadata.title_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Title is present",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.description_missing",
+      "category": "on_page",
+      "status": "fail",
+      "priority": "P2",
+      "title": "Meta description is missing",
+      "detail": "No meta description was found.",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": [
+        "add a truthful summary for search snippets"
+      ]
+    },
+    {
+      "id": "metadata.lang_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Document language is declared",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "accessibility.viewport_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Viewport metadata is present",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headings.h1_missing",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "One H1 is present",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headings.multiple_h1",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Only one H1",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "headings.level_skip",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Heading levels do not skip",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "links.empty_anchor",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Links have accessible text",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "images.alt_missing",
+      "category": "images",
+      "status": "fail",
+      "priority": "P2",
+      "title": "Images are missing alternative text",
+      "detail": "Found 1 images without alt text.",
+      "url": "https://new.example/pricing",
+      "evidence": {
+        "examples": [
+          {
+            "src": "/img/library.png",
+            "alt": null
+          }
+        ]
+      },
+      "fix": [
+        "add useful alt text or an explicit empty alt for decorative images"
+      ]
+    },
+    {
+      "id": "schema.invalid_jsonld",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "JSON-LD parses",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "schema.visible_mismatch",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "Schema values appear in visible text",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "manipulation.hidden_instruction",
+      "category": "content",
+      "status": "pass",
+      "priority": null,
+      "title": "No hidden machine-targeted instructions",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "manipulation.substantial_hidden_text",
+      "category": "content",
+      "status": "pass",
+      "priority": null,
+      "title": "No substantial hidden text",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "links.broken_internal",
+      "category": "crawl_index",
+      "status": "pass",
+      "priority": null,
+      "title": "Page returns 200",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "social.og_tags",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Open Graph title, description, image and URL are present",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "social.og_url_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "og:url is on the page host",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {
+        "og_url": "https://new.example/pricing"
+      },
+      "fix": []
+    },
+    {
+      "id": "social.og_image_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "og:image is on the site's own host",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {
+        "og_image": "https://new.example/img/card.png"
+      },
+      "fix": []
+    },
+    {
+      "id": "links.old_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "No link points at an old host",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "links.cta_cross_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "Call-to-action links stay on the site",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {
+        "cta_count": 1
+      },
+      "fix": []
+    },
+    {
+      "id": "transport.mixed_content",
+      "category": "security",
+      "status": "pass",
+      "priority": null,
+      "title": "No http resources on the page",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "ai.snippet_blocked",
+      "category": "ai_access",
+      "status": "pass",
+      "priority": null,
+      "title": "Snippets are allowed",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.title_length",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Title length is in the usual display range",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {
+        "length": 30
+      },
+      "fix": []
+    },
+    {
+      "id": "images.dimensions",
+      "category": "images",
+      "status": "fail",
+      "priority": "P3",
+      "title": "Images have no width and height",
+      "detail": "4 of 4 images reserve no space, so the page shifts as they load (CLS).",
+      "url": "https://new.example/pricing",
+      "evidence": {
+        "count": 4,
+        "examples": [
+          "/img/library.png",
+          "/img/template-1.png",
+          "/img/template-2.png",
+          "/img/template-3.png"
+        ]
+      },
+      "fix": [
+        "add width and height attributes that match the image's aspect ratio"
+      ]
+    },
+    {
+      "id": "images.alt_quality",
+      "category": "images",
+      "status": "fail",
+      "priority": "P3",
+      "title": "Alt text is a filename, a generic word or very long",
+      "detail": "1 image(s) have alt text that does not describe the image.",
+      "url": "https://new.example/pricing",
+      "evidence": {
+        "examples": [
+          {
+            "src": "/img/template-1.png",
+            "alt": "image"
+          }
+        ]
+      },
+      "fix": [
+        "describe what the image shows in a short phrase, or use alt=\"\" for decoration"
+      ]
+    },
+    {
+      "id": "images.lazy_loading",
+      "category": "images",
+      "status": "review",
+      "priority": "P3",
+      "title": "No image uses loading=lazy",
+      "detail": "3 images after the first load eagerly. Lazy loading the ones below the fold saves bandwidth.",
+      "url": "https://new.example/pricing",
+      "evidence": {
+        "count": 3
+      },
+      "fix": []
+    },
+    {
+      "id": "images.format",
+      "category": "images",
+      "status": "review",
+      "priority": "P3",
+      "title": "Images are JPEG, PNG or GIF with no srcset",
+      "detail": "4 image(s) could be offered as WebP or AVIF with a fallback. File weight was not measured.",
+      "url": "https://new.example/pricing",
+      "evidence": {
+        "count": 4,
+        "examples": [
+          "/img/library.png",
+          "/img/template-1.png",
+          "/img/template-2.png",
+          "/img/template-3.png"
+        ]
+      },
+      "fix": []
+    },
+    {
+      "id": "content.thin",
+      "category": "content",
+      "status": "review",
+      "priority": "P3",
+      "title": "Page has little visible text",
+      "detail": "25 visible words in the initial HTML. Fine for a contact page; thin for a page meant to answer a question.",
+      "url": "https://new.example/pricing",
+      "evidence": {
+        "visible_words": 25
+      },
+      "fix": []
+    },
+    {
+      "id": "schema.context",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "Every JSON-LD block declares schema.org",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "schema.placeholders",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "No template placeholders in JSON-LD",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "schema.required_properties",
+      "category": "structured_data",
+      "status": "pass",
+      "priority": null,
+      "title": "Known types carry their required properties",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {
+        "types": [
+          "Offer",
+          "Product"
+        ]
+      },
+      "fix": []
+    },
+    {
+      "id": "schema.recommended_properties",
+      "category": "structured_data",
+      "status": "review",
+      "priority": "P3",
+      "title": "Some recommended properties are absent",
+      "detail": "Product: image, description. Add them only where the page shows the fact.",
+      "url": "https://new.example/pricing",
+      "evidence": {
+        "gaps": [
+          {
+            "type": "Product",
+            "missing": [
+              "image",
+              "description"
+            ]
+          }
+        ]
+      },
+      "fix": []
+    },
+    {
+      "id": "schema.url_host",
+      "category": "hosts",
+      "status": "pass",
+      "priority": null,
+      "title": "JSON-LD url and @id values are on the page host",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "links.broken_internal",
+      "category": "crawl_index",
+      "status": "fail",
+      "priority": "P1",
+      "title": "Internal URL returns an error",
+      "detail": "https://new.example/join answered HTTP 404 (linked from https://new.example/pricing).",
+      "url": "https://new.example/join",
+      "evidence": {
+        "status": 404,
+        "linked_from": "https://new.example/pricing",
+        "in_sitemap": false
+      },
+      "fix": [
+        "restore the page, redirect it, or remove the link and the sitemap entry"
+      ]
+    },
+    {
+      "id": "metadata.title_duplicate",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Page has its own title",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.title_duplicate",
+      "category": "on_page",
+      "status": "fail",
+      "priority": "P2",
+      "title": "Pages share the same title",
+      "detail": "This title is also used by 1 other page(s), so search results cannot tell them apart.",
+      "url": "https://new.example/about",
+      "evidence": {
+        "value": "About Field Notes and how to contact us",
+        "also_on": [
+          "https://new.example/blog/first-post"
+        ]
+      },
+      "fix": [
+        "give each page its own title that says what that page answers"
+      ]
+    },
+    {
+      "id": "metadata.title_duplicate",
+      "category": "on_page",
+      "status": "fail",
+      "priority": "P2",
+      "title": "Pages share the same title",
+      "detail": "This title is also used by 1 other page(s), so search results cannot tell them apart.",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {
+        "value": "About Field Notes and how to contact us",
+        "also_on": [
+          "https://new.example/about"
+        ]
+      },
+      "fix": [
+        "give each page its own title that says what that page answers"
+      ]
+    },
+    {
+      "id": "metadata.title_duplicate",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Page has its own title",
+      "detail": "",
+      "url": "https://new.example/pricing",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.description_duplicate",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Page has its own meta description",
+      "detail": "",
+      "url": "https://new.example/",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.description_duplicate",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Page has its own meta description",
+      "detail": "",
+      "url": "https://new.example/about",
+      "evidence": {},
+      "fix": []
+    },
+    {
+      "id": "metadata.description_duplicate",
+      "category": "on_page",
+      "status": "pass",
+      "priority": null,
+      "title": "Page has its own meta description",
+      "detail": "",
+      "url": "https://new.example/blog/first-post",
+      "evidence": {},
+      "fix": []
+    }
+  ],
+  "limitations": [
+    "Initial HTML only. No browser rendering, so content added by JavaScript is not seen.",
+    "No index, ranking, citation or traffic observation. Those need Search Console and the citation log.",
+    "Image file weight and Core Web Vitals are not measured unless the PageSpeed step is run."
+  ],
+  "opaque_score": null
+}

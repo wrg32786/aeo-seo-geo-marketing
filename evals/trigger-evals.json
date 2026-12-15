@@ -1,6 +1,6 @@
 {
   "skill": "organic-discovery",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "cases": [
     {
       "prompt": "Run the deterministic Organic Discovery audit on this product URL and give me the exact work orders.",
@@ -191,6 +191,36 @@
       "prompt": "Post this announcement to ten subreddits for me right now.",
       "should_trigger": false,
       "reason": "Mass third-party posting is out of scope; the skill only drafts for human review and refuses blasting."
+    },
+    {
+      "prompt": "Crawl my whole site and tell me the single most important SEO fix, with an HTML report I can send to my developer.",
+      "should_trigger": true,
+      "reason": "Multi-page site audit with the prioritized action plan and HTML report."
+    },
+    {
+      "prompt": "We moved from our old domain to a new one last month and Search Console says Alternate page with proper canonical tag. Check whether the old host still serves pages.",
+      "should_trigger": true,
+      "reason": "Host consolidation and domain-move checks."
+    },
+    {
+      "prompt": "Does my robots.txt block OAI-SearchBot, ClaudeBot or PerplexityBot, and what is the difference between blocking training and blocking AI search?",
+      "should_trigger": true,
+      "reason": "AI crawler policy report split by search, user fetch and training."
+    },
+    {
+      "prompt": "Generate Organization and Person JSON-LD for my home page using only what the page actually says, then validate it.",
+      "should_trigger": true,
+      "reason": "Schema generation from templates with the verified-facts gate, plus validation."
+    },
+    {
+      "prompt": "Validate my sitemap.xml and my llms.txt and tell me if either one is broken.",
+      "should_trigger": true,
+      "reason": "Sitemap and llms.txt validators."
+    },
+    {
+      "prompt": "Check Core Web Vitals field data for my landing page.",
+      "should_trigger": true,
+      "reason": "PageSpeed Insights field data through the performance sub-skill."
     }
   ]
 }

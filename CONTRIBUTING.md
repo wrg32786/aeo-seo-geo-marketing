@@ -36,6 +36,16 @@ A vendor score, Reddit post, repository README, benchmark, or correlation cannot
 - Any schema change must update its fixture, tests, docs, and version boundary.
 - Legacy v0.4 audit artifacts remain versioned independently unless their own contract changes.
 
+## Adding a site check
+
+Read `docs/ARCHITECTURE.md` first. In short:
+
+- return records built with `od_checks.check(...)` and decide what `unknown` means for the check;
+- fetch only through `scripts/od_fetch.py`, and use the standard library only;
+- keep new files under 400 lines;
+- add an offline test, then regenerate `examples/sample-multipage/expected/` and read the diff;
+- when you adapt code or wording from another project, name it and its license in the file header and add a row to `CONTRIBUTORS.md`.
+
 ## Workflow
 
 1. Create a focused branch.

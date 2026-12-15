@@ -500,7 +500,7 @@ def validate_fact_registry(path: Path, *, as_of: date | None = None) -> dict[str
     return {
         "schema_version": FACT_SCHEMA_VERSION,
         "record_schema": FACT_RECORD_SCHEMA,
-        "source": str(path),
+        "source": path.as_posix(),
         "as_of": as_of.isoformat() if as_of else None,
         "valid": not errors,
         "summary": {
@@ -544,6 +544,7 @@ def write_fact_report(path: Path, report: dict[str, Any]) -> None:
     path.write_text(
         json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
 
 

@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use Organic Discovery, please cite the project using this metadata."
 title: "Organic Discovery: An Evidence-Grounded SEO, AEO, and GEO Growth Operator"
-version: "0.5.0"
-date-released: "2026-08-24"
+version: "0.6.0"
+date-released: "2026-12-15"
 type: software
 authors:
   - name: "The AIgent"

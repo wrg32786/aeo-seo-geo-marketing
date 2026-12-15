@@ -18,7 +18,7 @@ repository_url: "https://github.com/wrg32786/aeo-seo-geo-marketing"
 license: "MIT"
 author: "Will G"
 author_profile_url: "https://github.com/wrg32786"
-current_version: "0.5.0"
+current_version: "0.6.0"
 claims_allowed:
   - "MIT-licensed"
   - "Python 3.11 or newer, no third-party Python packages"

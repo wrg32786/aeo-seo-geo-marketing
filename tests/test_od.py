@@ -154,5 +154,12 @@ class OrganicDiscoveryAuditorTests(unittest.TestCase):
         self.assertEqual(len(orders), audit["summary"]["finding_count"])
 
 
+class SameUrlBadPortTests(unittest.TestCase):
+    def test_bad_port_is_not_the_same_url(self) -> None:
+        from od_audit import _same_url
+        self.assertFalse(_same_url("https://site.test:abc/p", "https://site.test/p"))
+        self.assertTrue(_same_url("https://site.test/p/", "https://site.test/p"))
+
+
 if __name__ == "__main__":
     unittest.main()

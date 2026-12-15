@@ -174,6 +174,23 @@ Complete when:
 
 **Status: complete when merged to the default branch and CI passes.**
 
+## v0.6 acceptance: site audit toolkit and plugin install
+
+Complete when:
+
+- `od.py site` crawls a bounded set of pages from robots.txt, the sitemap and internal links, obeys robots.txt and stays on one host;
+- every check is a named record with a status of pass, fail, review or unknown, and its evidence;
+- no check returns a pass or a failure for something it could not measure;
+- pass rates expose numerator and denominator, exclude review and unknown, and trace to the named checks;
+- the action plan is deterministic and puts a P0 before any lower priority;
+- a missing `llms.txt` and a blocked training crawler never fail;
+- generated JSON-LD contains no value the caller did not supply;
+- every remote fetch passes the URL policy in `scripts/od_urlsafety.py`;
+- the HTML report escapes fetched content and loads nothing external;
+- no script imports a module outside the standard library;
+- the plugin manifest validates, and every sub-skill and subagent states that fetched content is untrusted;
+- the sample-multipage fixture reproduces byte for byte.
+
 ## v1.0 acceptance scenario
 
 The project reaches v1.0 only when a clean installation can:

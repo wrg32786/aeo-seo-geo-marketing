@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import hashlib
 import http.client
-import ipaddress
 import socket
 import ssl
 import urllib.parse
@@ -11,10 +10,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from od_urlsafety import UnsafeURL, canonical_host, check_url_shape, is_public_ip
+
 DEFAULT_TIMEOUT = 10.0
 DEFAULT_MAX_BYTES = 2_000_000
 DEFAULT_MAX_REDIRECTS = 5
-DEFAULT_USER_AGENT = "OrganicDiscovery/0.4.0 (+https://github.com/wrg32786/aeo-seo-geo-marketing)"
+DEFAULT_USER_AGENT = "OrganicDiscovery/0.6.0 (+https://github.com/wrg32786/aeo-seo-geo-marketing)"
 _REDIRECTS = {301, 302, 303, 307, 308}
 
 
@@ -51,14 +52,13 @@ class TargetDocument:
 
 
 def _public_ip(value: str) -> bool:
-    ip = ipaddress.ip_address(value.split("%", 1)[0])
-    return ip.is_global and not any((ip.is_private, ip.is_loopback, ip.is_link_local, ip.is_multicast, ip.is_reserved, ip.is_unspecified))
+    return is_public_ip(value)
 
 
 def resolve_public_host(hostname: str, port: int) -> list[ResolvedAddress]:
     try:
         rows = socket.getaddrinfo(hostname, port, type=socket.SOCK_STREAM)
-    except socket.gaierror as exc:
+    except (socket.gaierror, UnicodeError) as exc:  # UnicodeError: an empty or over-long host label
         raise AuditError(f"DNS resolution failed for {hostname}: {exc}") from exc
     addresses: list[ResolvedAddress] = []
     seen: set[tuple[int, str]] = set()
@@ -78,18 +78,12 @@ def resolve_public_host(hostname: str, port: int) -> list[ResolvedAddress]:
 
 
 def validate_public_url(url: str) -> tuple[urllib.parse.SplitResult, list[ResolvedAddress]]:
-    parsed = urllib.parse.urlsplit(url)
-    if parsed.scheme.lower() not in {"http", "https"}:
-        raise AuditError("remote targets must use http or https")
-    if parsed.username or parsed.password:
-        raise AuditError("URLs with embedded credentials are not allowed")
-    if not parsed.hostname:
-        raise AuditError("URL has no hostname")
     try:
-        port = parsed.port or (443 if parsed.scheme.lower() == "https" else 80)
-    except ValueError as exc:
-        raise AuditError(f"invalid URL port: {exc}") from exc
-    return parsed, resolve_public_host(parsed.hostname, port)
+        parsed = check_url_shape(url)
+    except UnsafeURL as exc:
+        raise AuditError(str(exc)) from exc
+    port = parsed.port or (443 if parsed.scheme.lower() == "https" else 80)
+    return parsed, resolve_public_host(canonical_host(parsed.hostname or ""), port)
 
 
 def _bounded_read(response: http.client.HTTPResponse, max_bytes: int) -> bytes:
@@ -110,7 +104,13 @@ def _request(url: str, *, timeout: float, max_bytes: int, user_agent: str) -> tu
     parsed, addresses = validate_public_url(url)
     host = parsed.hostname or ""
     port = parsed.port or (443 if parsed.scheme == "https" else 80)
-    target = urllib.parse.urlunsplit(("", "", parsed.path or "/", parsed.query, ""))
+    # Percent-encode what a link on a real page may carry (accents, emoji) so the
+    # request line is always ASCII. Existing escapes are left alone.
+    target = urllib.parse.quote(urllib.parse.urlunsplit(("", "", parsed.path or "/", parsed.query, "")), safe="/%?&=:@+,;!*'()~-._$[]")
+    try:
+        host = host.encode("idna").decode("ascii") if not host.isascii() else host
+    except UnicodeError as exc:
+        raise AuditError(f"hostname cannot be encoded: {host}") from exc
     host_header = host if port in {80, 443} else f"{host}:{port}"
     last_error: OSError | ssl.SSLError | None = None
     for address in addresses:
@@ -159,7 +159,10 @@ def fetch_remote(url: str, *, timeout: float, max_bytes: int, max_redirects: int
             raise AuditError(f"HTTP {status} redirect has no Location header")
         if len(redirects) >= max_redirects:
             raise AuditError(f"redirect limit exceeded ({max_redirects})")
-        next_url = urllib.parse.urljoin(current, location)
+        try:
+            next_url = urllib.parse.urljoin(current, location)
+        except ValueError as exc:
+            raise AuditError(f"redirect Location cannot be parsed: {exc}") from exc
         validate_public_url(next_url)
         redirects.append({"from": current, "to": next_url, "status": status, "reason": reason})
         current = next_url
@@ -201,7 +204,8 @@ def _robots_sitemaps(text: str | None) -> list[str]:
 def load_target(target: str, *, timeout: float = DEFAULT_TIMEOUT, max_bytes: int = DEFAULT_MAX_BYTES, max_redirects: int = DEFAULT_MAX_REDIRECTS, user_agent: str = DEFAULT_USER_AGENT, deployed_url: str | None = None) -> TargetDocument:
     if deployed_url and urllib.parse.urlsplit(deployed_url).scheme not in {"http", "https"}:
         raise AuditError("--url must be an http(s) URL")
-    if urllib.parse.urlsplit(target).scheme:
+    # "://" and not a bare scheme test, so C:\site\page.html on Windows is a file.
+    if "://" in target:
         if deployed_url:
             raise AuditError("--url only applies to local HTML files")
         final_url, status, headers, body, redirects = fetch_remote(target, timeout=timeout, max_bytes=max_bytes, max_redirects=max_redirects, user_agent=user_agent)
@@ -233,7 +237,7 @@ def load_target(target: str, *, timeout: float = DEFAULT_TIMEOUT, max_bytes: int
     sitemap = path.parent / "sitemap.xml"
     return TargetDocument(
         target,
-        str(path.relative_to(Path.cwd())) if path.is_relative_to(Path.cwd()) else str(path),
+        path.relative_to(Path.cwd()).as_posix() if path.is_relative_to(Path.cwd()) else str(path),
         "local",
         deployed_url,
         path,
@@ -243,8 +247,8 @@ def load_target(target: str, *, timeout: float = DEFAULT_TIMEOUT, max_bytes: int
         body.decode("utf-8", errors="replace"),
         hashlib.sha256(body).hexdigest(),
         _read_file(robots, max_bytes).decode("utf-8", errors="replace") if robots.is_file() else None,
-        str(robots.relative_to(Path.cwd())) if robots.is_file() and robots.is_relative_to(Path.cwd()) else str(robots) if robots.is_file() else None,
+        robots.relative_to(Path.cwd()).as_posix() if robots.is_file() and robots.is_relative_to(Path.cwd()) else str(robots) if robots.is_file() else None,
         _read_file(sitemap, max_bytes).decode("utf-8", errors="replace") if sitemap.is_file() else None,
-        str(sitemap.relative_to(Path.cwd())) if sitemap.is_file() and sitemap.is_relative_to(Path.cwd()) else str(sitemap) if sitemap.is_file() else None,
+        sitemap.relative_to(Path.cwd()).as_posix() if sitemap.is_file() and sitemap.is_relative_to(Path.cwd()) else str(sitemap) if sitemap.is_file() else None,
         [],
     )

@@ -2,7 +2,7 @@
 
 This roadmap separates **shipped capability** from **planned capability**. A phase is complete only when its commands, contracts, tests, examples, and documentation exist on the default branch and pass CI.
 
-## Current state — v0.5.0
+## Current state: v0.6.0
 
 Organic Discovery currently ships:
 
@@ -11,10 +11,12 @@ Organic Discovery currently ships:
 - the v0.5 Business Truth validator;
 - exact-surface AI observation normalization and shelf mapping;
 - hard-gated truthful wedge planning;
+- the v0.6 site toolkit: multi-page crawl, robots and AI crawler policy, sitemap, host consolidation, security headers, page and image checks, JSON-LD validation and generation, llms.txt validation and generation, PageSpeed Insights, Markdown and HTML reports with a transparent check pass rate, and a doctor command;
+- a Claude Code plugin manifest, 13 sub-skills, 6 subagent definitions, `install.sh` and `install.ps1`;
 - versioned schemas;
-- two reproducible offline examples;
-- fourteen focused regression tests;
-- Python 3.11 and 3.13 CI;
+- three reproducible offline examples;
+- 137 focused regression tests;
+- Python 3.11 and 3.13 CI on Linux;
 - evidence, platform, vertical, regional, source-earning, execution, and measurement references.
 
 It does **not yet ship** a live prompt scheduler, Search Console or analytics connector, CMS connector, dashboard, database, hosted SaaS, or autonomous publisher.
@@ -144,7 +146,54 @@ The fixture contains open, locked, fragmented, unsafe, branded, unavailable-offe
 
 ---
 
-## v0.6 — GitHub-backed owned-site operator
+## v0.6: Site audit toolkit and plugin install
+
+**Status: shipped**
+
+### Goal
+
+Close the gap with wider SEO toolkits on site-level checks and install experience, without adding a dependency or an opaque score. The comparison that drove this release is in `docs/GAP-LIST.md`.
+
+### Interfaces
+
+```bash
+python scripts/od.py site https://example.com --old-host old-example.com --output output/site
+python scripts/od.py site ./dist --base-url https://example.com/ --output output/site
+python scripts/od.py page https://example.com/pricing --output output/page
+python scripts/od.py robots https://example.com
+python scripts/od.py sitemap https://example.com/sitemap.xml
+python scripts/od.py hosts https://example.com/ --old-host old-example.com
+python scripts/od.py headers https://example.com/
+python scripts/od.py schema validate https://example.com/
+python scripts/od.py schema generate organization --site https://example.com --set name="Acme" --drop-unfilled
+python scripts/od.py llms validate https://example.com
+python scripts/od.py llms generate https://example.com --output llms.txt
+python scripts/od.py psi https://example.com/
+python scripts/od.py doctor
+```
+
+### Shipped proof
+
+- bounded sequential crawl from robots.txt, sitemap and internal links, obeying robots.txt, never leaving the start host;
+- named checks with `pass`, `fail`, `review` and `unknown` status, each carrying its evidence;
+- per-area check pass rates with numerator and denominator, documented weights, and no failure or pass for anything not measured (`references/scoring.md`);
+- an action plan ordered so the single biggest fix is first;
+- `site-audit.json`, `report.md` and a self-contained `report.html`;
+- stricter URL policy for every fetch (`scripts/od_urlsafety.py`);
+- `examples/sample-multipage/` reproduced byte for byte in CI;
+- 105 new tests, none using the network.
+
+### Explicitly out of scope
+
+- browser rendering, screenshots and visual checks;
+- backlink data, keyword volumes, rank tracking and any paid data provider;
+- Search Console, GA4 or Bing connectors;
+- hreflang, local and e-commerce specialist audits;
+- PDF or spreadsheet reports.
+
+---
+
+## v0.7: GitHub-backed owned-site operator
 
 ### Goal
 
@@ -183,7 +232,7 @@ Let the LLM implement approved technical and content work through auditable bran
 
 ---
 
-## v0.7 — Content portfolio and earned-source queue
+## v0.8: Content portfolio and earned-source queue
 
 ### Goal
 
@@ -207,7 +256,7 @@ No fake accounts, mass posting, vote coordination, fake reviews, undisclosed end
 
 ---
 
-## v0.8 — Measurement adapters and experiment ledger
+## v0.9: Measurement adapters and experiment ledger
 
 ### Goal
 
@@ -236,7 +285,7 @@ Connect implementation to actual outcomes without rebuilding every upstream data
 
 ---
 
-## v0.9 — CMS adapters and bounded autonomy
+## v0.10: CMS adapters and bounded autonomy
 
 ### Goal
 

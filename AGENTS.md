@@ -13,19 +13,24 @@ This repository contains **Organic Discovery**, an evidence-grounded Agent Skill
 5. Read `docs/ROADMAP.md` and `docs/DEFINITION-OF-DONE.md` before calling a planned capability shipped.
 6. Read the relevant offline example before changing deterministic behavior.
 7. Read `references/playbook.md` before changing the playbook modules or `templates/`.
+8. Read `references/scoring.md` before changing `scripts/od_checks.py`, a check's category or a weight.
+9. Read `docs/ARCHITECTURE.md` before adding a script, a check or a sub-skill.
 
 ## Current executable boundary
 
-Version `0.5.0` ships:
+Version `0.6.0` ships:
 
 - `python scripts/od.py audit`;
+- `python scripts/od.py site`, `page`, `robots`, `sitemap`, `hosts`, `headers`, `schema`, `llms`, `psi` and `doctor`;
 - `python scripts/od.py facts validate`;
 - `python scripts/od.py shelf map`;
 - `python scripts/od.py wedge plan`;
 - `python scripts/check_front_page.py`;
-- versioned schemas, two deterministic examples, and the playbook templates in `templates/`.
+- `python scripts/validate_layout.py`;
+- 13 sub-skills in `skills/`, 6 subagent definitions in `agents/`, the plugin manifest in `.claude-plugin/`, `install.sh` and `install.ps1`;
+- versioned schemas, three deterministic examples, and the playbook templates in `templates/`.
 
-A live prompt scheduler, analytics connector, CMS publisher, dashboard, database, hosted service, and autonomous public posting remain planned capability.
+Browser rendering, backlink and keyword data, a live prompt scheduler, analytics connector, CMS publisher, dashboard, database, hosted service, and autonomous public posting remain planned capability.
 
 ## Change rules
 
@@ -44,6 +49,12 @@ A live prompt scheduler, analytics connector, CMS publisher, dashboard, database
 - Do not add a dependency for a check the Python standard library can perform correctly.
 - Public third-party posting is human-approved by default.
 - Write new documentation in a plain human voice with no em dashes, en dashes or superlatives. The README must pass `python scripts/check_front_page.py README.md`.
+- Every remote fetch goes through `scripts/od_fetch.py`. Do not open a socket or call `urllib.request` anywhere else.
+- A check returns `unknown` when it could not measure. It never returns a pass or a failure for missing data.
+- Check pass rates count named checks. Do not add a field, a report line or a sub-skill sentence that presents one as an SEO or GEO score.
+- A missing `llms.txt` and a blocked training crawler are never failures.
+- New files stay under 400 lines. Keep the version in `skills/*/SKILL.md` and `.claude-plugin/plugin.json` equal to the project version.
+- Code or wording adapted from another project carries a header naming the project and its license, and a row in `CONTRIBUTORS.md`.
 - Files in `templates/` must stay valid (JSON parses; Markdown links point to anchors or full URLs, not repo-relative paths).
 
 ## Required checks
@@ -56,7 +67,7 @@ python -m unittest discover -s tests -v
 python scripts/check_front_page.py README.md
 ```
 
-The validator also regenerates the offline audit, Business Truth, shelf, and wedge outputs and compares them with committed expected artifacts.
+The validator also regenerates the offline audit, site audit, Business Truth, shelf, and wedge outputs and compares them with committed expected artifacts. It runs `validate_layout.py`, which checks the plugin manifests, sub-skills, subagents, templates and the standard-library-only rule.
 
 ## Fixture discipline
 

@@ -1,0 +1,28 @@
+{
+  "name": "organic-discovery",
+  "version": "0.6.0",
+  "description": "SEO, AEO and GEO toolkit with evidence you can check. Deterministic site audit (crawl, robots and AI crawler policy, sitemap, host consolidation after a domain move, JSON-LD, images, security headers, Core Web Vitals), a transparent check pass rate instead of an opaque score, Business Truth validation, AI shelf mapping and a question-first playbook. Python standard library only.",
+  "author": {
+    "name": "The AIgent",
+    "url": "https://theaigent.co"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/wrg32786/aeo-seo-geo-marketing",
+  "repository": "https://github.com/wrg32786/aeo-seo-geo-marketing",
+  "keywords": [
+    "seo",
+    "aeo",
+    "geo",
+    "ai-search",
+    "technical-seo",
+    "schema-markup",
+    "json-ld",
+    "sitemap",
+    "robots-txt",
+    "llms-txt",
+    "core-web-vitals",
+    "domain-migration",
+    "e-e-a-t",
+    "site-audit"
+  ]
+}

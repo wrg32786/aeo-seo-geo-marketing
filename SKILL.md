@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.11+ for bundled deterministic tools. Web access is required for current platform guidance and live-result testing. Source-code, CMS, analytics, or tracker access is required only for direct execution on those surfaces.
 metadata:
   author: The AIgent
-  version: "0.5.0"
+  version: "0.6.0"
   research-cutoff: "2026-08-24"
   evidence-model: "multistage"
   default-mode: "supervised-execute"
@@ -28,15 +28,18 @@ Optimize the probability that the right asset is discovered, retrieved, cited, a
 This repository currently ships:
 
 - `python scripts/od.py audit` for one remote URL or local HTML file;
+- `python scripts/od.py site` and `page` for a bounded multi-page crawl with named checks, a prioritized action plan, and Markdown and HTML reports;
+- `python scripts/od.py robots`, `sitemap`, `hosts`, `headers`, `schema`, `llms`, `psi` and `doctor` for single-purpose checks;
 - `python scripts/od.py facts validate` for canonical fact registries;
 - `python scripts/od.py shelf map` for exact-surface AI observation normalization and shelf classification;
 - `python scripts/od.py wedge plan` for hard-gated opportunity selection;
 - `python scripts/check_front_page.py` for Markdown front pages (direct-answer opener, FAQ, evidence and limits, dashes, superlatives);
-- the question-first playbook modules and fill-in templates in `templates/`;
+- the question-first playbook modules and fill-in templates in `templates/`, including 14 JSON-LD templates;
+- 13 sub-skills in `skills/`, 6 subagent definitions in `agents/`, and a Claude Code plugin manifest;
 - schemas, offline examples, focused tests, and package validation;
 - the Agent Skill operating doctrine and reference modules.
 
-It does not yet bundle live multi-model scheduling, Search Console or analytics connectors, CMS publishing, a dashboard, a database, or autonomous public posting. See `docs/ROADMAP.md` and `docs/DEFINITION-OF-DONE.md`.
+It does not yet bundle browser rendering, backlink or keyword data, live multi-model scheduling, Search Console or analytics connectors, CMS publishing, a dashboard, a database, or autonomous public posting. See `docs/ROADMAP.md` and `docs/DEFINITION-OF-DONE.md`.
 
 ## Non-negotiable limits
 
@@ -89,6 +92,27 @@ Load only what the task needs:
 - Read `references/output-contracts.md` before producing audits, facts, shelf maps, wedge plans, publication gates, work orders, experiments, or learning records.
 - Read `references/source-register.md` when citing doctrine or updating platform guidance.
 
+## Sub-skill router
+
+Site-level work has its own sub-skills. Each one names the command to run, how to read the result and what not to claim. Load the one the task needs. With the plugin install they are also slash commands through `skills/od/SKILL.md` (`/od audit <url>`).
+
+| Task | Load |
+|---|---|
+| Whole-site audit with an action plan | `skills/od-audit/SKILL.md` |
+| One URL or HTML file | `skills/od-page/SKILL.md` |
+| Crawl, index, canonical, redirects, headers | `skills/od-technical/SKILL.md` |
+| Domain move, old host still live, www or http split | `skills/od-domain-move/SKILL.md` |
+| JSON-LD validation or generation | `skills/od-schema/SKILL.md` |
+| XML sitemap | `skills/od-sitemap/SKILL.md` |
+| Content quality and E-E-A-T | `skills/od-content/SKILL.md` |
+| Image markup and og:image | `skills/od-images/SKILL.md` |
+| AI search readiness and `llms.txt` | `skills/od-geo/SKILL.md` |
+| AI crawler rules in robots.txt | `skills/od-agentic/SKILL.md` |
+| Core Web Vitals | `skills/od-performance/SKILL.md` |
+| A sequenced plan | `skills/od-plan/SKILL.md` |
+
+Read `references/scoring.md` before quoting a check pass rate. It counts named checks. It is not a score, and one P0 outweighs it.
+
 ## Question-first playbook
 
 For "get this found and cited" work, run the playbook in `references/playbook.md`:
@@ -114,6 +138,15 @@ python scripts/od.py audit <https-url-or-local-html> --output output/audit
 ```
 
 Use this first when a webpage exists. It emits `audit.json`, `work-orders.json`, and `report.md`. It observes technical eligibility; it does not establish delayed rankings or citations.
+
+### Audit a whole site
+
+```bash
+python scripts/od.py site <https-url> --old-host <old-host> --max-pages 50 --output output/site
+python scripts/od.py site ./dist --base-url https://example.com/ --output output/site
+```
+
+It reads robots.txt and the sitemap, crawls up to the page limit, and writes `site-audit.json`, `report.md` and `report.html`. Lead with `action_plan[0]`. Checks that could not be measured are `unknown`, and a local folder cannot show redirects or headers. `python scripts/od.py doctor` checks the install. The full command list is in `docs/COMMANDS.md`.
 
 ### Validate Business Truth
 

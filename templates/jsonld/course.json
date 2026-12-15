@@ -1,0 +1,25 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "@id": "https://example.com/{course-slug}/#course",
+  "name": "{Course name exactly as shown}",
+  "description": "{What the course teaches, matching the visible summary}",
+  "url": "https://example.com/{course-slug}/",
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://example.com/#organization",
+    "name": "{Provider name}",
+    "sameAs": "https://example.com/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "category": "{Free, Paid or Subscription, as shown}",
+    "price": "{Price shown on the page, digits only}",
+    "priceCurrency": "{ISO 4217 code, for example USD}"
+  },
+  "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "{Online or Onsite, as shown}",
+    "courseWorkload": "{ISO 8601 duration, for example PT6H}"
+  }
+}

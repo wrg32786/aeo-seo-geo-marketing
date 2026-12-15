@@ -840,12 +840,13 @@ def write_shelf_outputs(
     normalized = "\n".join(
         json.dumps(record, sort_keys=True, ensure_ascii=False) for record in records
     ) + "\n"
-    (output_dir / "normalized-observations.jsonl").write_text(normalized, encoding="utf-8")
+    (output_dir / "normalized-observations.jsonl").write_text(normalized, encoding="utf-8", newline="\n")
     (output_dir / "shelf-map.json").write_text(
         json.dumps(shelf_map, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
-    (output_dir / "shelf-report.md").write_text(render_shelf_report(shelf_map), encoding="utf-8")
+    (output_dir / "shelf-report.md").write_text(render_shelf_report(shelf_map), encoding="utf-8", newline="\n")
 
 
 def render_shelf_report(shelf_map: dict[str, Any]) -> str:
@@ -1187,7 +1188,7 @@ def plan_wedges(
         "source": {
             "shelf_map_schema_version": shelf_map.get("schema_version"),
             "fact_registry_schema_version": facts_report.get("schema_version"),
-            "candidates": str(candidates_path) if candidates_path else None,
+            "candidates": candidates_path.as_posix() if candidates_path else None,
         },
         "summary": {
             "candidate_count": len(candidates),
@@ -1215,4 +1216,4 @@ def plan_wedges(
 
 def write_wedge_plan(path: Path, plan: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(plan, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(plan, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
